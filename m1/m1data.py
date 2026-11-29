@@ -12,6 +12,7 @@ Chỉ đọc file trong ``data/m1/``; không gọi mạng, không đọc corpus 
 """
 from __future__ import annotations
 
+import html
 import json
 import uuid
 from pathlib import Path
@@ -99,12 +100,22 @@ def show(fig, top=50):
     Trang MyST chèn output bằng JavaScript sau khi trang tải, nên lệnh vẽ có thể chạy trước
     khi file Plotly từ CDN tải xong (lỗi ``Plotly is not defined``, để lại khung trống). Vì
     vậy mỗi hình chỉ thêm thẻ ``<script>`` CDN một lần cho cả trang và vẽ khi Plotly đã sẵn sàng.
+
+    Tiêu đề hình được đưa ra ngoài thành một dòng HTML phía trên: tiêu đề của Plotly không tự
+    xuống dòng nên bị cắt khi màn hình hẹp, còn dòng HTML thì tự xuống dòng. Lề trên vì vậy
+    bớt đi 30 px (phần trước đây dành cho tiêu đề).
     """
+    title = fig.layout.title.text
+    if title:
+        fig.update_layout(title_text=None)
+        top = max(top - 30, 20)
     fig.update_layout(template="plotly_white", margin=dict(l=40, r=20, t=top, b=40))
     height = fig.layout.height or 450
     div_id = f"plot-{uuid.uuid4().hex}"
     spec = fig.to_json().replace("</", "<\\/")  # không để chuỗi "</script>" trong dữ liệu đóng thẻ sớm
-    display(HTML(f"""<div id="{div_id}" style="height:{height}px;width:100%"></div>
+    heading = (f'<p style="font-weight:600;font-size:1.05em;margin:1.25em 0 0.25em">{html.escape(title)}</p>'
+               if title else "")
+    display(HTML(f"""{heading}<div id="{div_id}" style="height:{height}px;width:100%"></div>
 <script>(function () {{
   var spec = {spec};
   function draw() {{
