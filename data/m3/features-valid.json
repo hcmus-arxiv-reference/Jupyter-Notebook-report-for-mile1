@@ -1,0 +1,26 @@
+[
+  [
+    "Tiêu đề",
+    "Jaccard trên tập từ sau khi chuẩn hóa Unicode, bỏ dấu và chuyển chữ thường. Đếm các cặp có Jaccard ≥ 0,8 để đo mức trùng nội dung.",
+    "163",
+    "88"
+  ],
+  [
+    "Tác giả",
+    "Jaccard trên tập từ trong danh sách tên. Trùng tác giả giúp phân biệt công trình có tiêu đề gần nhau. Ngưỡng đếm cũng là 0,8.",
+    "47",
+    "40"
+  ],
+  [
+    "Năm",
+    "Lấy trị tuyệt đối của hiệu giữa năm BibTeX và năm nộp arXiv. Đếm độ lệch 0 hoặc 1 năm để bao quát chênh lệch giữa preprint và bản xuất bản.",
+    "87",
+    "40"
+  ],
+  [
+    "arXiv ID",
+    "Tìm mã có tiền tố arXiv, URL abs/pdf hoặc DOI arXiv trong URL, journal, DOI và title. Bỏ hậu tố version rồi so với mã ứng viên. Đếm số mã khớp chính xác.",
+    "39",
+    "15"
+  ]
+]
