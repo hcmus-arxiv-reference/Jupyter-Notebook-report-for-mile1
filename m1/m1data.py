@@ -104,11 +104,17 @@ def show(fig, top=50):
     Tiêu đề hình được đưa ra ngoài thành một dòng HTML phía trên: tiêu đề của Plotly không tự
     xuống dòng nên bị cắt khi màn hình hẹp, còn dòng HTML thì tự xuống dòng. Lề trên vì vậy
     bớt đi 30 px (phần trước đây dành cho tiêu đề).
+
+    Trên màn hình hẹp (khung dưới 500 px, cỡ điện thoại): nhãn số đặt ngoài cột được phép vẽ
+    tràn ra khỏi vùng trục (``cliponaxis=False``), chữ trong hình nhỏ lại còn 10 px, chú giải dọc
+    chuyển thành hàng ngang phía trên (khung cao thêm 120 px), tên trục ngang dài được xuống dòng,
+    và thanh công cụ của Plotly bị ẩn để không đè lên chú giải.
     """
     title = fig.layout.title.text
     if title:
         fig.update_layout(title_text=None)
         top = max(top - 30, 20)
+    fig.update_traces(cliponaxis=False, selector=dict(type="bar"))
     fig.update_layout(template="plotly_white", margin=dict(l=40, r=20, t=top, b=40))
     height = fig.layout.height or 450
     div_id = f"plot-{uuid.uuid4().hex}"
@@ -119,7 +125,27 @@ def show(fig, top=50):
 <script>(function () {{
   var spec = {spec};
   function draw() {{
-    Plotly.newPlot("{div_id}", spec.data, spec.layout, {{responsive: true, displaylogo: false}});
+    var box = document.getElementById("{div_id}");
+    if (box.clientWidth < 500) {{
+      var L = spec.layout;
+      L.font = Object.assign({{}}, L.font, {{size: 10}});
+      L.margin = Object.assign({{}}, L.margin, {{r: 45}});
+      // Chú giải dọc bên phải chiếm gần nửa bề rộng: chuyển thành hàng ngang phía trên hình.
+      if (!L.legend || L.legend.orientation !== "h") {{
+        L.legend = Object.assign({{}}, L.legend, {{orientation: "h", x: 0, xanchor: "left", y: 1.02, yanchor: "bottom"}});
+        var h = (L.height || box.clientHeight) + 120;
+        box.style.height = h + "px";
+        if (L.height) L.height = h;
+      }}
+      // Tên trục ngang dài: xuống dòng ở khoảng trắng gần giữa.
+      var t = L.xaxis && L.xaxis.title;
+      if (t && t.text && t.text.length > 28 && t.text.indexOf("<br>") < 0) {{
+        var mid = t.text.indexOf(" ", Math.floor(t.text.length / 2) - 4);
+        if (mid > 0) t.text = t.text.slice(0, mid) + "<br>" + t.text.slice(mid + 1);
+      }}
+    }}
+    Plotly.newPlot("{div_id}", spec.data, spec.layout,
+                   {{responsive: true, displaylogo: false, displayModeBar: box.clientWidth >= 500 ? "hover" : false}});
   }}
   if (window.Plotly) {{ draw(); return; }}
   var tag = document.getElementById("plotly-cdn");
