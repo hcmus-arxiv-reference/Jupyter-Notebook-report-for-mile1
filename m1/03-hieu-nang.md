@@ -127,9 +127,9 @@ if measured:
     rest = [w - f for w, f in zip(wall, floor)]
     share = sum(floor) / sum(wall)
     fig = go.Figure([
-        go.Bar(name="Chờ bắt buộc: số Version × 3,1 giây", y=labels, x=floor, orientation="h",
+        go.Bar(name="Chờ bắt buộc (số Version × 3,1 giây)", y=labels, x=floor, orientation="h",
                marker_color=COLOR_MAIN, hovertemplate="%{y}<br>Chờ bắt buộc: %{x:.1f} giờ<extra></extra>"),
-        go.Bar(name="Phần còn lại: tải archive lớn, chờ References, ghi file, chờ HTTP 429",
+        go.Bar(name="Phần còn lại",
                y=labels, x=rest, orientation="h", marker_color=COLOR_SECOND,
                text=[f"{so(w, 1)} giờ" for w in wall], textposition="outside",
                hovertemplate="%{y}<br>Phần còn lại: %{x:.1f} giờ<extra></extra>")])
@@ -141,12 +141,12 @@ if measured:
                       title=(f"Mỗi Range mất {so(min(wall), 1)}–{so(max(wall), 1)} giờ; "
                              f"{so(100 * share)}% là thời gian chờ bắt buộc giữa các request arXiv"),
                       xaxis_title="Giờ chạy trên Colab CPU", legend=dict(orientation="h", y=-0.25))
-    fig.update_xaxes(range=[0, max(wall) * 1.15])
+    fig.update_xaxes(range=[0, max(wall) * 1.2])
     show(fig, top=80)
     backoff = sum(b["http"]["backoff_seconds"] for b in BENCHMARKS.values())
     md(f"Phần màu xanh là giới hạn dưới không thể rút ngắn: mỗi Version cần một request tải source, và "
        f"hai request phải cách nhau ít nhất 3,1 giây. Thời gian chờ lùi khi bị HTTP 429 lúc tải source "
-       f"của cả 5 Range chỉ {so(backoff / 60, 1)} phút, nên gần như toàn bộ phần màu cam là thời gian tải "
+       f"của cả 5 Range chỉ {so(backoff / 60, 1)} phút, nên gần như toàn bộ phần màu cam (phần còn lại) là thời gian tải "
        "những archive lớn hơn mức 3,1 giây cho phép, cộng thời gian chờ References ở cuối mỗi Publication. "
        "Dải xám là mức thời gian giảng viên nêu cho các nhóm năm trước, chỉ để tham khảo.")
 ```
