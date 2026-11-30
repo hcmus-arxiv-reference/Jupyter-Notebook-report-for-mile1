@@ -103,10 +103,10 @@ md(f"**Structure:** trong {so(last['ready'])} Version `ready`, {pt(last['structu
   51,4 giây. Nhóm giữ bộ quét tự viết vì nó nhanh hơn khoảng 20 lần, và đây cũng là bộ quét
   mà bước gom source dùng để theo `\input` và bỏ comment.
 
-Số đo này có trước khi có luật chọn file gốc (ADR 0005) và các bản sửa ngày 27/11, và chưa
+Số đo này có trước khi có luật chọn file gốc (ADR 0005) và các bản sửa ngày 27/11 và 30/11, và chưa
 được đo lại.
 
-## Tình trạng sau lượt chạy 27/11
+## Tình trạng sau lượt chạy 30/11
 
 - **References lọt vào cây:** `validate_B` loại mọi Version còn heading References hoặc
   Bibliography trong cây, nên không Version nào có References lọt vào bảng.

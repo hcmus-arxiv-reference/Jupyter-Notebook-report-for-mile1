@@ -62,7 +62,19 @@ md(f"Trong số Version \"khai báo nhưng thiếu\", còn {pt(missing - recover
   với hai số cụ thể) được bỏ.
 - Các Version `ambiguous_root` còn lại là trường hợp luật chọn file gốc không cho kết quả duy nhất,
   ví dụ `Manuscript1.tex` với `Manuscript2.tex`.
-- Thời gian và RAM của M2 đo trên MacBook, chưa có lượt đo trên Google Colab CPU.
+- Thời gian và RAM của M2 đo trên MacBook; lượt đo trên Google Colab CPU (Range 2409.18594–2410.03024) đang chạy.
 - Độ đúng cấp mục mới đo trên 30 Version duyệt tay trước ADR 0005 (98,3% heading, trang
   [Source và Structure](02-source-structure.md)), chưa đo lại. Chưa có nhãn tay để đo ranh giới câu.
 - Bảng `bibtex` chỉ giữ entry được cite (C12, chốt 20/11; xem [Normalize và BibTeX](04-normalize-bibtex.md)).
+- **Môi trường ngoài danh sách được gom thành một Sentence.** Môi trường định lý do tác giả đặt tên
+  (`prop`, `lem`, `defn`, …), `algorithm`, `widetext`, `frontmatter`, `minipage`, `tcolorbox` được giữ nguyên
+  thành một lá `sentence`; câu bên trong không được tách, công thức khối và danh sách bên trong không thành
+  `formula`/`itemize`, heading bên trong không vào cây. Không mất chữ. Dấu hiệu trên bảng nộp (một Sentence
+  có thể thuộc nhiều nhóm): 10.804 Sentence dài hơn 2.000 ký tự, 17.108 chứa toán khối, 2.821 chứa lệnh
+  heading, 13.063 chứa `\item`.
+- **Danh sách chữ viết tắt của bộ tách câu hẹp.** Bộ tách câu bảo vệ các trường hợp đề nêu (`i.e.`, `e.g.`,
+  `et al.`, `Fig.`, `Eq.`, số thập phân, URL), nhưng còn tách sai sau `No.`, `resp.`, `U.S.`, `Ref.` hoặc chữ cái
+  đầu tên; `et al.` ở cuối câu thì không tách. Khoảng 0,41% Sentence (31.922) có dấu hiệu tách sai.
+- **`\label{…}` ở đầu câu được giữ** (242.337 Sentence), vì `\label` là đích của `\ref`; nhóm chưa bỏ lệnh này.
+- **Chữ đứng trước `\item` đầu tiên của một danh sách bị bỏ** và phép kiểm "không mất chữ" chưa kiểm Block
+  danh sách. Rà bằng regex 17.892 danh sách của Range 2508.02872 không thấy ca thật, nhưng phép kiểm còn hổng.
