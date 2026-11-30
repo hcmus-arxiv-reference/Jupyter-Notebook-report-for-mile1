@@ -35,6 +35,8 @@ def load(name):
 SOURCE = load("source_range_bao.json")
 LEAVES = load("leaves_ranges.json")
 BIBTEX = load("bibtex_sample.json")
+# Số Element theo kind trong bảng elements (sau khử trùng lặp) của lượt parse cuối, mỗi Range một mục.
+ELEMENT_KINDS = load("element_kinds.json")
 METRICS = {p.stem: _load(p) for p in sorted((DATA2 / "metrics").glob("*.json"))}
 BIBCOV = {p.stem: _load(p) for p in sorted((DATA2 / "bib_coverage").glob("*.json"))}
 MEMBER_ORDER = ["bao", "minh", "nghiem", "hai", "lieu"]

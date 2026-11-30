@@ -42,14 +42,15 @@ Parser không parse được 100% Version TeX trên dữ liệu thật. Không V
 
 ## Bibliography sau khôi phục
 
+Phần bibliography mà M1 lọc mất đã được khôi phục có kiểm chứng (xem
+[Khôi phục bibliography](055-khoi-phuc-bibliography.md)).
+
 ```{code-cell} python
 :tags: [remove-input]
 cov = [c for m, c in BIBCOV.items() if m in MEMBER_ORDER]
 missing = sum(c["versions"]["declared_missing"] for c in cov)
 recovered = sum(c["declared_missing_recovered"] for c in cov)
-md("Phần bibliography mà M1 lọc mất đã được khôi phục có kiểm chứng (xem "
-   "[Khôi phục bibliography](055-khoi-phuc-bibliography.md)). "
-   f"Trong số Version \"khai báo nhưng thiếu\", còn {pt(missing - recovered, missing)} không khôi phục "
+md(f"Trong số Version \"khai báo nhưng thiếu\", còn {pt(missing - recovered, missing)} không khôi phục "
    "được, cùng các key tác giả cite "
    "mà không có trong `.bib`.")
 ```
