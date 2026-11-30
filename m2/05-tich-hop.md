@@ -152,9 +152,11 @@ else:
     pending("element_kinds.json")
 ```
 
-Số hiệu năng đo trên MacBook (Apple silicon, 24 GB RAM) ngày 27/11, chạy song song 6 tiến trình
-(`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)), không phải Google Colab CPU
-như đề quy định cho benchmark; thời gian và RAM trên Colab sẽ khác. Tiến trình chính giữ kết quả của
+Số hiệu năng đo trên MacBook (Apple silicon, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
+6 tiến trình (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)), không phải Google
+Colab CPU như đề quy định cho benchmark; thời gian và RAM trên Colab sẽ khác. Lượt chạy đầu của ngày 30/11
+trùng lúc máy bận việc khác, nên ba Range 2508.02872, 2412.08848, 2410.08025 được chạy lại từ đầu
+(`--no-resume`) khi máy rảnh để lấy thời gian; bảng của lượt chạy lại giống hệt từng byte bảng của lượt đầu. Tiến trình chính giữ kết quả của
 mọi Publication để ghi bảng, nên RAM của nó lớn hơn RAM của từng tiến trình con parse Publication.
 
 ### Độ phủ Version của từng Publication
@@ -221,7 +223,7 @@ Trước ADR 0005, `ambiguous_root` là nhóm lớn nhất với 1.963 Version. 
 metadata, rồi theo tên file (`docs/adr/0005-mot-van-ban-chinh-moi-version.md` trong repo code) giải
 được 1.373 Version và còn lại 590 Version trong lượt ngày 24/11. Mỗi lựa chọn theo luật được ghi `root_selected_by_title`
 hoặc `root_selected_by_name` trong log nên kiểm tra lại được. Bảng trên Hugging Face được sinh từ
-commit `f1972ad` của repo code, ngày 27/11.
+commit `2ff0e3d` của repo code, ngày 30/11.
 
 So với lượt ngày 24/11 (commit `c813d20`), lượt này sửa ba nhóm lỗi tìm ra khi chạy lại riêng các
 Version lỗi và đọc traceback:
@@ -237,4 +239,26 @@ Version lỗi và đọc traceback:
   không có thì vẫn là lỗi `missing_content`, để Version thiếu nguyên một mục không bị tính là parse được.
 
 Kết quả: số Version parse được tăng từ 34.933 lên 36.256, số Version lỗi giảm từ 3.354 xuống 2.029.
-Các nhóm còn lại là giới hạn của cách đọc tĩnh, xem [Hạn chế](06-han-che.md).
+
+### Các bản sửa ngày 30/11
+
+Lượt ngày 30/11 (commit `2ff0e3d`) thêm ba bản sửa, tìm ra khi rà bảng `elements` và review lại pipeline:
+
+- **Lệnh định dạng và khối tiêu đề thành Sentence** (#98 của repo code). Bảng của lượt 27/11 có
+  91.467 Sentence chỉ gồm lệnh (`\maketitle`, `\newpage`, `\bibliographystyle{…}`, dấu ngoặc lẻ, chuỗi rỗng)
+  hoặc là khối `\title{…} \author{…}` trước heading đầu tiên. Bước tạo lá nay bỏ các đoạn này và ghi
+  vào `dropped` (lý do `formatting`, `front_matter`), phép kiểm "không mất chữ" tính các đoạn đó. Còn
+  lại 1.274 Sentence như vậy, ví dụ khối `\author{` có dòng trống bên trong bị bộ tách câu cắt giữa chừng,
+  hoặc dấu `\\` lẻ.
+- **Validator loại nhầm cả Version** (#100). `%` trong code (`lstlisting` nằm trong `figure`, `minted` trong
+  `listing`) hoặc môi trường `comment` lồng trong môi trường khác bị coi là comment chưa xóa, làm
+  256 Version bị loại. Nay vùng literal được nhận theo bộ quét của bước gom source, và môi trường
+  `comment` lồng bị bỏ khỏi văn bản (trước đây nếu không có dòng `%` thì chữ trong đó lọt vào `elements`).
+  247 Version được phục hồi.
+- **Gộp nhầm entry BibTeX theo DOI chung** (#101). DOI có thể là của cả tuyển tập, hoặc bị chép nhầm
+  giữa các entry, nên hai bài khác nhau bị gộp và `\cite` của bài này trỏ sang bài kia. Hai entry `.bib`
+  chung DOI/arXiv ID nay chỉ gộp khi tiêu đề tương thích.
+
+Không Version nào parse được ở lượt trước mà lỗi ở lượt này. Số Version parse được tăng lên 36.548,
+số Version lỗi giảm xuống 1.737. Các nhóm còn lại là giới hạn của cách đọc tĩnh, xem
+[Hạn chế](06-han-che.md).
