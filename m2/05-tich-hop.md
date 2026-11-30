@@ -115,6 +115,43 @@ if len(RANGES) == len(MEMBER_ORDER):
        "được cite (C12), trong khi số *trước* đếm mọi entry đọc được từ các file `.bib` dùng chung.")
 ```
 
+### Bảng `elements` gồm những loại nút nào
+
+```{code-cell} python
+:tags: [remove-input]
+if ELEMENT_KINDS:
+    import plotly.graph_objects as go
+    from collections import Counter
+    KIND_LABEL = {"sentence": "Câu (sentence)", "formula": "Công thức khối (formula)",
+                  "figure": "Hình, bảng (figure)", "item": "Mục danh sách (item)",
+                  "itemize": "Danh sách (itemize)", "section": "Section", "subsection": "Subsection",
+                  "subsubsection": "Subsubsection", "paragraph": "Paragraph", "chapter": "Chapter",
+                  "document": "Gốc Version (document)"}
+    count = Counter()
+    for r in ELEMENT_KINDS["ranges"].values():
+        count.update(r["kinds"])
+    total = sum(count.values())
+    pairs = sorted(count.items(), key=lambda kv: kv[1])
+    fig = go.Figure(go.Bar(
+        x=[n / 1e6 for _, n in pairs], y=[KIND_LABEL.get(k, k) for k, _ in pairs], orientation="h",
+        marker_color=COLOR_MAIN,
+        text=[f"{so(n)} · {so(100 * n / total, 1)}%" for _, n in pairs], textposition="outside",
+        customdata=[so(n) for _, n in pairs],
+        hovertemplate="%{y}<br>%{customdata} Element<extra></extra>"))
+    lead, second = count.most_common(2)
+    fig.update_layout(
+        title=(f"{KIND_LABEL[lead[0]]} chiếm {so(100 * lead[1] / total, 1)}% Element; "
+               f"{KIND_LABEL[second[0]].lower()} đứng thứ hai với {so(100 * second[1] / total, 1)}%"),
+        xaxis_title="Triệu Element (sau khử trùng lặp, 5 Range)", height=460, showlegend=False)
+    fig.update_xaxes(range=[0, pairs[-1][1] / 1e6 * 1.35])
+    show(fig, top=40)
+    structure = sum(count[k] for k in ("chapter", "section", "subsection", "subsubsection", "paragraph"))
+    md(f"Tổng {so(total)} Element, khớp số sau khử trùng lặp ở trên. Nút khung mục (chapter tới paragraph) "
+       f"chỉ chiếm {pt(structure, total)}; phần lớn bảng là lá (câu, công thức, hình).")
+else:
+    pending("element_kinds.json")
+```
+
 Số hiệu năng đo trên MacBook (Apple silicon, 24 GB RAM) ngày 27/11, chạy song song 6 tiến trình
 (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)), không phải Google Colab CPU
 như đề quy định cho benchmark; thời gian và RAM trên Colab sẽ khác. Tiến trình chính giữ kết quả của

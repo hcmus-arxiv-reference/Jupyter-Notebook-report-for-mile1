@@ -1,0 +1,85 @@
+{
+  "source": "<member>/tables/elements.parquet",
+  "ranges": {
+    "bao": {
+      "git_commit": "f1972ad",
+      "kinds": {
+        "chapter": 146,
+        "document": 6710,
+        "figure": 52742,
+        "formula": 159261,
+        "item": 55026,
+        "itemize": 17073,
+        "paragraph": 12268,
+        "section": 45161,
+        "sentence": 1511330,
+        "subsection": 54840,
+        "subsubsection": 14921
+      }
+    },
+    "minh": {
+      "git_commit": "f1972ad",
+      "kinds": {
+        "chapter": 117,
+        "document": 7226,
+        "figure": 55044,
+        "formula": 170727,
+        "item": 52169,
+        "itemize": 15516,
+        "paragraph": 13068,
+        "section": 49672,
+        "sentence": 1588040,
+        "subsection": 56813,
+        "subsubsection": 14563
+      }
+    },
+    "nghiem": {
+      "git_commit": "f1972ad",
+      "kinds": {
+        "chapter": 151,
+        "document": 6922,
+        "figure": 48642,
+        "formula": 159924,
+        "item": 41693,
+        "itemize": 13310,
+        "paragraph": 7731,
+        "section": 42713,
+        "sentence": 1479126,
+        "subsection": 48976,
+        "subsubsection": 13954
+      }
+    },
+    "hai": {
+      "git_commit": "f1972ad",
+      "kinds": {
+        "chapter": 177,
+        "document": 6992,
+        "figure": 54055,
+        "formula": 163699,
+        "item": 45650,
+        "itemize": 14425,
+        "paragraph": 11272,
+        "section": 47178,
+        "sentence": 1559029,
+        "subsection": 54282,
+        "subsubsection": 14433
+      }
+    },
+    "lieu": {
+      "git_commit": "f1972ad",
+      "kinds": {
+        "chapter": 289,
+        "document": 7232,
+        "figure": 57414,
+        "formula": 174017,
+        "item": 53525,
+        "itemize": 16157,
+        "paragraph": 13209,
+        "section": 50582,
+        "sentence": 1623457,
+        "subsection": 58743,
+        "subsubsection": 15663
+      }
+    }
+  }
+}

@@ -23,6 +23,7 @@ data/m2/
   bibtex_sample.json     # số liệu BibTeX trên bộ mẫu (tự báo cáo)
   progress.json          # trạng thái từng gói
   metrics/<gói>.json     # số nghiệm thu của từng gói (chép từ repo code khi có)
+  element_kinds.json     # số Element theo kind của mỗi Range, sinh bằng scripts/element_kinds.py
 data/m1/
   snapshots/<member>.json                     # scripts/report_m1.py, mỗi Range một file (Engine chung)
   benchmark/<member>/benchmark_total.json     # src/merge_benchmarks.py của lượt Colab cùng Range
