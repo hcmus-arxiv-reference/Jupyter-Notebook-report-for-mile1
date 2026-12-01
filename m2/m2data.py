@@ -46,6 +46,9 @@ MEMBER_NAME = {"bao": "2508.02872–2508.07871", "minh": "2409.18594–2410.0302
                "lieu": "2410.08025–2410.13024"}
 RANGES = {m: _load(DATA2 / "ranges" / f"{m}.json") for m in MEMBER_ORDER
           if (DATA2 / "ranges" / f"{m}.json").exists()}
+# Lượt đo M2 trên Google Colab CPU cho Range 2409.18594–2410.03024 (bản tải về từ dataset nhóm,
+# thư mục benchmarks-m2/minh/<thời điểm>/): summary, metrics, cách đo RAM, file nhập được khôi phục.
+COLAB = load("colab/minh.json")
 ISSUE_LABEL = {
     "ambiguous_root": "nhiều file gốc, chưa chọn được",
     "parse_error": "lỗi khi dựng cây",

@@ -152,12 +152,54 @@ else:
     pending("element_kinds.json")
 ```
 
-Số hiệu năng đo trên MacBook (Apple silicon, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
-6 tiến trình (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)), không phải Google
-Colab CPU như đề quy định cho benchmark; thời gian và RAM trên Colab sẽ khác. Lượt chạy đầu của ngày 30/11
+Số hiệu năng ở trên đo trên MacBook (Apple silicon, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
+6 tiến trình (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)). Số đo trên Google
+Colab CPU, máy đề quy định cho benchmark, ở mục [Đo trên Google Colab CPU](#do-tren-colab). Lượt chạy đầu của ngày 30/11
 trùng lúc máy bận việc khác, nên ba Range 2508.02872, 2412.08848, 2410.08025 được chạy lại từ đầu
 (`--no-resume`) khi máy rảnh để lấy thời gian; bảng của lượt chạy lại giống hệt từng byte bảng của lượt đầu. Tiến trình chính giữ kết quả của
 mọi Publication để ghi bảng, nên RAM của nó lớn hơn RAM của từng tiến trình con parse Publication.
+
+(do-tren-colab)=
+### Đo trên Google Colab CPU
+
+Range 2409.18594–2410.03024 được chạy lại trên Google Colab CPU ngày 30/11, cùng commit `2ff0e3d`,
+cùng sidecar bibliography và root đã review như lượt chính thức. Colab chỉ có 2 vCPU nên lượt này
+chạy một tiến trình (`--workers 1`); RAM đo bằng `getrusage` của tiến trình chạy parse. Số liệu và log
+nằm ở thư mục `benchmarks-m2/minh/2026-11-30T162255258402Z/` trên dataset nhóm.
+
+```{code-cell} python
+:tags: [remove-input]
+if COLAB and "minh" in RANGES:
+    s, c, mac = COLAB["summary"], COLAB["metrics"], RANGES["minh"]
+    hm = lambda sec: f"{int(sec // 3600)} giờ {so((sec % 3600) / 60, 1)} phút" if sec >= 3600 else f"{so(sec / 60, 1)} phút"
+    rows = [
+        ("Máy", f"{s['testbed']}, {s['machine']['cpus']} vCPU, {so(s['machine']['ram_gib'], 1)} GiB RAM",
+         "MacBook (Apple silicon), 24 GB RAM"),
+        ("Số tiến trình parse", so(c["workers"]), so(mac["workers"])),
+        ("Thời gian parse cả Range", hm(c["elapsed_seconds"]), hm(mac["elapsed_seconds"])),
+        ("Thời gian trung bình mỗi Publication", f"{so(c['avg_seconds_per_publication'], 2)} giây",
+         f"{so(mac['avg_seconds_per_publication'], 2)} giây"),
+        ("End-to-end (gồm tải dữ liệu, cài đặt)", hm(s["end_to_end_seconds"]), "—"),
+        ("RAM lớn nhất", f"{so(c['peak_rss_mb'])} MB", f"{so(mac['peak_rss_mb'])} MB (tiến trình chính)"),
+        ("Dung lượng đầu ra / bảng Parquet", f"{so(c['output_dir_size_mb'])} / {so(c['tables_dir_size_mb'], 1)} MB",
+         f"{so(mac['output_dir_size_mb'])} / {so(mac['tables_dir_size_mb'], 1)} MB"),
+        ("Version parse được", so(c["versions_parsed"]), so(mac["versions_parsed"])),
+        ("Element sau khử trùng lặp", so(c["elements_after_dedup"]), so(mac["elements_after_dedup"])),
+        ("BibTeX entry sau khử trùng lặp", so(c["bibtex_entries_after_dedup"]), so(mac["bibtex_entries_after_dedup"])),
+    ]
+    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]))
+    md(f"Trên Colab, thời gian parse gấp {so(c['elapsed_seconds'] / mac['elapsed_seconds'], 1)} lần MacBook; "
+       "hai lượt khác cả loại máy lẫn số tiến trình (1 so với 6), nên tỉ số này không phải tốc độ của riêng một máy.")
+else:
+    pending("colab/minh.json")
+```
+
+Hai lượt khác nhau đúng một Version: 2409.19550 v1. Source của Version này có hai file
+`Table/Complexity.tex` và `Table/complexity.tex`. Ổ đĩa macOS không phân biệt hoa thường nên một file đè
+file kia, danh sách file không khớp receipt `source.json`, và lượt MacBook ghi Version này là `missing`.
+Trên Colab (Linux, phân biệt hoa thường), notebook khôi phục file còn thiếu từ `raw/` trên dataset nhóm
+và Version parse bình thường. Các số còn lại lệch đúng phần của Version này (+1 Version, +502 Element,
++99 BibTeX entry).
 
 ### Độ phủ Version của từng Publication
 
