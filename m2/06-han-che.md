@@ -62,7 +62,11 @@ md(f"Trong số Version \"khai báo nhưng thiếu\", còn {pt(missing - recover
   với hai số cụ thể) được bỏ.
 - Các Version `ambiguous_root` còn lại là trường hợp luật chọn file gốc không cho kết quả duy nhất,
   ví dụ `Manuscript1.tex` với `Manuscript2.tex`.
-- Thời gian và RAM của M2 đo trên MacBook; lượt đo trên Google Colab CPU (Range 2409.18594–2410.03024) đang chạy.
+- Chỉ Range 2409.18594–2410.03024 được đo trên Google Colab CPU (1 tiến trình, khoảng 2 giờ 54 phút);
+  bốn Range còn lại chỉ có số đo trên MacBook, với 6 tiến trình.
+- Bảng nộp của Range 2409.18594–2410.03024 sinh trên macOS nên thiếu Version 2409.19550 v1: source có hai
+  file chỉ khác hoa thường (`Complexity.tex`, `complexity.tex`) và ổ macOS giữ được một file. Chạy trên
+  Linux thì Version này parse được (mục [Đo trên Google Colab CPU](05-tich-hop.md#do-tren-colab)).
 - Độ đúng cấp mục mới đo trên 30 Version duyệt tay trước ADR 0005 (98,3% heading, trang
   [Source và Structure](02-source-structure.md)), chưa đo lại. Chưa có nhãn tay để đo ranh giới câu.
 - Bảng `bibtex` chỉ giữ entry được cite (C12, chốt 20/11; xem [Normalize và BibTeX](04-normalize-bibtex.md)).
