@@ -41,6 +41,9 @@ project:
         - file: m2/055-khoi-phuc-bibliography.md
         - file: m2/07-tang-dan-mo-rong.md
         - file: m2/06-han-che.md
+    - title: "Milestone 3: Ghép BibTeX với Reference"
+      children:
+        - file: m3/01-gan-nhan.md
 
 site:
   # Ghim theme: mystmd 1.5.0 không chạy được bản book-theme mới hơn 1.4.1 (build treo).
