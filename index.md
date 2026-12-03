@@ -83,4 +83,4 @@ Sáu bảng của dataset, theo `src/common/schema.py` ở commit `f1972ad`. `pa
 
 Ở Milestone 1, mỗi thành viên tự xây một pipeline và crawl Range của mình, rồi nhóm ghép các
 cách làm tốt nhất vào một Engine chung (trang *So sánh pipeline của các thành viên*). Các trang
-sau gọi Range theo dải arXiv ID; bảng trên cho biết Range nào thuộc về ai.
+sau gọi mỗi Range theo tên thành viên phụ trách; bảng trên cho biết dải arXiv ID của từng Range.

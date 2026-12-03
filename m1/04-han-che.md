@@ -52,7 +52,7 @@ for m, s in SNAPSHOTS.items():
 
 Engine ghi mọi request và mọi tác vụ (Discovery, Source fetch, References) kèm mã HTTP vào
 Manifest và log request, nên lỗi phía nguồn dữ liệu hiện ra thành số đếm được, không bị nuốt
-thành dữ liệu rỗng. Hai lượt chạy thử trên Colab ngày 15/11/2026 (Range 2508.02872–2508.07871) gặp các trường hợp
+thành dữ liệu rỗng. Hai lượt chạy thử trên Colab ngày 15/11/2026 (Range của Bảo) gặp các trường hợp
 sau:
 
 | Nguồn | Hiện tượng | Số lần | Engine xử lý |

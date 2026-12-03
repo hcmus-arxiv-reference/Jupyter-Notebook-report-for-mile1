@@ -3,7 +3,7 @@
 Chỉ đọc file trong ``data/m2/``; không gọi mạng, không đọc corpus. File chưa có thì
 giá trị là ``None`` và trang ghi "chưa có số liệu" thay vì lỗi build.
 
-- ``source_range_bao.json``: trạng thái M2.1 và Structure trên Range 2508.02872–2508.07871 qua các lượt đo
+- ``source_range_bao.json``: trạng thái M2.1 và Structure trên Range của Bảo qua các lượt đo
   trong lúc phát triển.
 - ``bibtex_sample.json``: số liệu BibTeX trên bộ mẫu 100 Publication, đo trong lúc phát triển.
 - ``metrics/<gói>.json``: số liệu nghiệm thu do lệnh đo của từng gói ghi ra
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists())
 sys.path.insert(0, str(ROOT / "m1"))
-from m1data import COLOR_BASE, COLOR_MAIN, COLOR_SECOND, _load, details, md, numbering, pd, pt, sample_table, show, so, table  # noqa: E402,F401  (dùng lại định dạng của M1)
+from m1data import RANGE_LABELS, COLOR_BASE, COLOR_MAIN, COLOR_SECOND, _load, details, md, numbering, pd, pt, sample_table, show, so, table  # noqa: E402,F401  (dùng lại định dạng của M1)
 
 DATA2 = ROOT / "data" / "m2"
 
@@ -43,13 +43,11 @@ ELEMENT_KINDS = load("element_kinds.json")
 METRICS = {p.stem: _load(p) for p in sorted((DATA2 / "metrics").glob("*.json"))}
 BIBCOV = {p.stem: _load(p) for p in sorted((DATA2 / "bib_coverage").glob("*.json"))}
 MEMBER_ORDER = ["bao", "minh", "nghiem", "hai", "lieu"]
-# Báo cáo gọi Range theo dải arXiv ID, không theo tên người chạy (cùng nhãn với chương M1).
-MEMBER_NAME = {"bao": "2508.02872–2508.07871", "minh": "2409.18594–2410.03024",
-               "nghiem": "2409.08594–2409.13593", "hai": "2412.08848–2412.13847",
-               "lieu": "2410.08025–2410.13024"}
+# Báo cáo gọi Range theo tên thành viên phụ trách (cùng nhãn với chương M1).
+MEMBER_NAME = dict(RANGE_LABELS)
 RANGES = {m: _load(DATA2 / "ranges" / f"{m}.json") for m in MEMBER_ORDER
           if (DATA2 / "ranges" / f"{m}.json").exists()}
-# Lượt đo M2 trên Google Colab CPU cho Range 2409.18594–2410.03024 (bản tải về từ dataset nhóm,
+# Lượt đo M2 trên Google Colab CPU cho Range của Minh (bản tải về từ dataset nhóm,
 # thư mục benchmarks-m2/minh/<thời điểm>/): summary, metrics, cách đo RAM, file nhập được khôi phục.
 COLAB = load("colab/minh.json")
 ISSUE_LABEL = {
