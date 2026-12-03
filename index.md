@@ -1,6 +1,18 @@
 ---
 title: Báo cáo arXiv Reference Matching
+kernelspec:
+  name: python3
+  display_name: Python 3
 ---
+
+```{code-cell} python
+:tags: [remove-cell]
+import sys
+from pathlib import Path
+sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
+from m2data import *
+from summary import *
+```
 
 Báo cáo của nhóm 3 KHDL24 cho đồ án Nhập môn Khoa học Dữ liệu (HCMUS). Phần
 **Milestone 1** trình bày cách nhóm thu thập source LaTeX, metadata và
@@ -12,12 +24,32 @@ và hiệu năng crawler, đúng các yêu cầu trong
 - Mã nguồn của báo cáo: <https://github.com/hcmus-arxiv-reference/Jupyter-Notebook-report-for-mile1>
 
 Mọi bảng, hình và con số trong báo cáo được tính lúc build từ số liệu tổng hợp
-trong `data/m1/` và `data/m2/`. Báo cáo không chứa source LaTeX, nội dung Reference hay thông
-tin đăng nhập, và quá trình build không gọi mạng.
+trong `data/`. Báo cáo không chứa thông tin đăng nhập, và quá trình build không gọi mạng. Nội dung
+bài báo chỉ xuất hiện ở vài dòng mẫu của các bảng dữ liệu, mỗi chuỗi cắt còn tối đa 90 ký tự, để
+minh họa định dạng.
 
 Phần **Milestone 2** trình bày Parser: cấu trúc chương trình, phương pháp của từng bước, số liệu
 trên cả 5 Range và hiệu năng, theo các yêu cầu trong
 [đề Parsing](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/).
+
+## Kết quả chính
+
+```{code-cell} python
+:tags: [remove-input]
+headline()
+```
+
+## Đối chiếu yêu cầu của đề
+
+Mỗi dòng là một số liệu mà đề
+[Crawling](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/crawling/) hoặc
+[Parsing](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/) yêu cầu báo cáo,
+kèm kết quả cộng trên 5 Range và trang trình bày chi tiết.
+
+```{code-cell} python
+:tags: [remove-input]
+requirements()
+```
 
 ## Luồng dữ liệu
 

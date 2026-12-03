@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.5")  # Hình/Bảng 2.5.n
 import plotly.express as px
 ```
 
@@ -67,14 +68,14 @@ if RANGES:
             "Element trước → sau khử trùng lặp": f"{so(r['elements_before_dedup'])} → {so(r['elements_after_dedup'])}",
             "BibTeX entry trước → sau": f"{so(r['bibtex_entries_before_dedup'])} → {so(r['bibtex_entries_after_dedup'])}",
             "Thời gian (phút)": so(r["elapsed_seconds"] / 60),
-            "RAM đỉnh tiến trình chính (MB)": so(r["peak_rss_mb"]),
-            "RAM đỉnh một tiến trình con (MB)": so(r.get("peak_rss_children_mb", 0)),
-            "Đầu ra (MB)": so(r["output_dir_size_mb"]),
+            "RAM đỉnh tiến trình chính (MiB)": so(r["peak_rss_mb"]),
+            "RAM đỉnh một tiến trình con (MiB)": so(r.get("peak_rss_children_mb", 0)),
+            "Đầu ra (MiB)": so(r["output_dir_size_mb"]),
         }
     rows = [row(MEMBER_NAME[m], r) for m, r in RANGES.items()]
     if len(RANGES) == len(MEMBER_ORDER):
         rows.append(row("Tổng", tot))
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Số liệu đề yêu cầu trên từng Range")
     md(f"Độ phủ Version: mọi Version trong metadata đều có một dòng log; "
        f"{so(tot['versions_empty_non_tex'])} Version không có TeX được ghi bản ghi rỗng. "
        f"Thời gian tổng là tổng thời gian chạy của các Range, cùng cách tính với M1. "
@@ -115,6 +116,18 @@ if len(RANGES) == len(MEMBER_ORDER):
        "được cite (C12), trong khi số *trước* đếm mọi entry đọc được từ các file `.bib` dùng chung.")
 ```
 
+### Đối soát số
+
+Mỗi dòng kiểm các phép cộng của một Range ngay lúc build, trên đúng các file số liệu mà những bảng
+khác trong báo cáo đọc.
+
+```{code-cell} python
+:tags: [remove-input]
+from summary import reconcile
+if RANGES:
+    reconcile()
+```
+
 ### Bảng `elements` gồm những loại nút nào
 
 ```{code-cell} python
@@ -152,12 +165,14 @@ else:
     pending("element_kinds.json")
 ```
 
-Số hiệu năng ở trên đo trên MacBook (Apple silicon, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
+Số hiệu năng ở trên đo trên MacBook (Apple silicon, 10 nhân CPU, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
 6 tiến trình (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)). Số đo trên Google
 Colab CPU, máy đề quy định cho benchmark, ở mục [Đo trên Google Colab CPU](#do-tren-colab). Lượt chạy đầu của ngày 30/11
 trùng lúc máy bận việc khác, nên ba Range 2508.02872, 2412.08848, 2410.08025 được chạy lại từ đầu
 (`--no-resume`) khi máy rảnh để lấy thời gian; bảng của lượt chạy lại giống hệt từng byte bảng của lượt đầu. Tiến trình chính giữ kết quả của
 mọi Publication để ghi bảng, nên RAM của nó lớn hơn RAM của từng tiến trình con parse Publication.
+RAM và dung lượng ở chương này tính theo hệ nhị phân (1 MiB = 2²⁰ byte), cùng đơn vị với trang
+Hiệu năng của M1.
 
 (do-tren-colab)=
 ### Đo trên Google Colab CPU
@@ -174,20 +189,20 @@ if COLAB and "minh" in RANGES:
     hm = lambda sec: f"{int(sec // 3600)} giờ {so((sec % 3600) / 60, 1)} phút" if sec >= 3600 else f"{so(sec / 60, 1)} phút"
     rows = [
         ("Máy", f"{s['testbed']}, {s['machine']['cpus']} vCPU, {so(s['machine']['ram_gib'], 1)} GiB RAM",
-         "MacBook (Apple silicon), 24 GB RAM"),
+         "MacBook (Apple silicon), 10 nhân CPU, 24 GB RAM"),
         ("Số tiến trình parse", so(c["workers"]), so(mac["workers"])),
         ("Thời gian parse cả Range", hm(c["elapsed_seconds"]), hm(mac["elapsed_seconds"])),
         ("Thời gian trung bình mỗi Publication", f"{so(c['avg_seconds_per_publication'], 2)} giây",
          f"{so(mac['avg_seconds_per_publication'], 2)} giây"),
         ("End-to-end (gồm tải dữ liệu, cài đặt)", hm(s["end_to_end_seconds"]), "—"),
-        ("RAM lớn nhất", f"{so(c['peak_rss_mb'])} MB", f"{so(mac['peak_rss_mb'])} MB (tiến trình chính)"),
-        ("Dung lượng đầu ra / bảng Parquet", f"{so(c['output_dir_size_mb'])} / {so(c['tables_dir_size_mb'], 1)} MB",
-         f"{so(mac['output_dir_size_mb'])} / {so(mac['tables_dir_size_mb'], 1)} MB"),
+        ("RAM lớn nhất", f"{so(c['peak_rss_mb'])} MiB", f"{so(mac['peak_rss_mb'])} MiB (tiến trình chính)"),
+        ("Dung lượng đầu ra / bảng Parquet", f"{so(c['output_dir_size_mb'])} / {so(c['tables_dir_size_mb'], 1)} MiB",
+         f"{so(mac['output_dir_size_mb'])} / {so(mac['tables_dir_size_mb'], 1)} MiB"),
         ("Version parse được", so(c["versions_parsed"]), so(mac["versions_parsed"])),
         ("Element sau khử trùng lặp", so(c["elements_after_dedup"]), so(mac["elements_after_dedup"])),
         ("BibTeX entry sau khử trùng lặp", so(c["bibtex_entries_after_dedup"]), so(mac["bibtex_entries_after_dedup"])),
     ]
-    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]))
+    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]), "Range 2409.18594–2410.03024 trên Colab CPU và trên MacBook")
     md(f"Trên Colab, thời gian parse gấp {so(c['elapsed_seconds'] / mac['elapsed_seconds'], 1)} lần MacBook; "
        "hai lượt khác cả loại máy lẫn số tiến trình (1 so với 6), nên tỉ số này không phải tốc độ của riêng một máy.")
 else:
@@ -225,7 +240,7 @@ if RANGES:
         full = sum(r["coverage_by_versions"].get(k, {}).get("full", 0) for r in RANGES.values())
         rows.append({"Số Version": "5 trở lên" if k == "5" else k, "Publication": so(n),
                      "Độ phủ 100%": pt(full, n)})
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Publication có độ phủ 100% theo số Version")
     md("Publication càng nhiều Version thì càng ít đạt độ phủ 100%, vì chỉ cần một Version lỗi là "
        "Publication không còn được tính là đủ.")
 ```

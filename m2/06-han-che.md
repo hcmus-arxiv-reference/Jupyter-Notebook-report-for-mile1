@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.8")  # Hình/Bảng 2.8.n
 import plotly.express as px
 ```
 

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.2")  # Hình/Bảng 2.2.n
 import plotly.express as px
 ```
 
@@ -64,7 +65,7 @@ rows = [{"Ngày đo": r["date"], "Commit": r["commit"], "ready": pt(r["ready"], 
          "Thời gian (giây)": r["seconds"]} for r in runs]
 md("Phạm vi: mọi Version đã tải của Range 2508.02872–2508.07871, corpus chỉ gồm `.tex/.bib`. "
    "Mẫu số của tỉ lệ `ready` là số Version có TeX.")
-table(pd.DataFrame(rows), **{c: so for c in ("needs_review", "error", "empty_non_tex", "Thời gian (giây)")})
+table(pd.DataFrame(rows), "Trạng thái gom source qua các lượt đo trên Range 2508.02872–2508.07871", **{c: so for c in ("needs_review", "error", "empty_non_tex", "Thời gian (giây)")})
 last = runs[-1]
 need = round(SOURCE["target_ready_fraction"] * tex_versions(last)) - last["ready"]
 md(f"Mục tiêu của nhóm là `ready` ≥ {so(100 * SOURCE['target_ready_fraction'])}% số Version TeX. "

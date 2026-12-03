@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m1"))
 from m1data import *
+numbering("1.2")  # Hình/Bảng 1.2.n
 import plotly.express as px
 ```
 
@@ -31,7 +32,7 @@ md(f"- Publication tìm thấy trên arXiv: {pt(total('discovered'), total('assi
    f"- Version có source TeX: {pt(total('success'), total('expected_versions'))} Version kỳ vọng; "
    f"`non_tex` (chỉ có PDF/docx): {pt(total('non_tex'), total('expected_versions'))}; "
    f"không tải được: {pt(total('unavailable') + total('download_error'), total('expected_versions'))}.")
-table(counts_frame(), **{c: lambda v: so(v) for c in counts_frame().columns if c != "Range"})
+table(counts_frame(), "Publication và Version theo Range", **{c: lambda v: so(v) for c in counts_frame().columns if c != "Range"})
 ```
 
 ```{code-cell} python
@@ -135,7 +136,7 @@ if not smoke.empty:
        "nên không dùng làm trung bình của corpus:")
     smoke = smoke[["id", "n_versions", "bytes_before", "bytes_after"]].rename(columns={
         "id": "arXiv ID", "n_versions": "Version", "bytes_before": "Trước (byte)", "bytes_after": "Sau (byte)"})
-    table(smoke, **{"Trước (byte)": so, "Sau (byte)": so})
+    table(smoke, "Bài trong smoke test có đủ số đo trước và sau", **{"Trước (byte)": so, "Sau (byte)": so})
 ```
 
 ## References
@@ -200,4 +201,22 @@ md("Số dòng ở bảng này đếm trên các bảng `papers`/`references` đ
       "các Version đã có, nhưng không có file thô chưa xác minh trên Hugging Face." if extra > 0 else ".") )
 md(f"Snapshot được sinh sau khi kiểm tra lại checksum của "
    f"{so(sum(s['provenance']['verified_input_files'] for s in SNAPSHOTS.values()))} file đầu vào.")
+```
+
+## Dòng mẫu của bảng xuất ra
+
+Hai bảng của Milestone 1 cho cùng Publication `2508.02872` (bảng của Milestone 2 cho Publication
+này ở trang Tổng quan Parser).
+
+```{code-cell} python
+:tags: [remove-input]
+sample_table("papers", {
+    "arxiv_id": "arXiv ID gốc, không có hậu tố Version", "title": "tiêu đề",
+    "authors": "danh sách tác giả", "submission_date": "ngày nộp v1 (ISO 8601)",
+    "revised_dates": "ngày các Version sau v1", "venue": "journal-ref nếu arXiv có, không thì null"})
+sample_table("references", {
+    "arxiv_id": "Publication trích dẫn", "ref_arxiv_id": "arXiv ID của bài được trích dẫn",
+    "ref_title": "tiêu đề theo Semantic Scholar", "ref_authors": "tác giả theo Semantic Scholar",
+    "ref_submission_date": "publicationDate của Semantic Scholar, null khi thiếu hoặc không phải ngày ISO",
+    "ref_s2_id": "paperId của Semantic Scholar"})
 ```

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m1"))
 from m1data import *
+numbering("1.3")  # Hình/Bảng 1.3.n
 import json
 import plotly.express as px
 ```
@@ -38,6 +39,25 @@ lượt chạy được chia thành nhiều **đoạn chạy** (segment):
    cả Discovery, tải source mọi Version và chờ References. Thời gian của một lô
    Discovery được tính cho Publication kích hoạt lô đó.
 
+### Môi trường đo
+
+```{code-cell} python
+:tags: [remove-input]
+if MACHINES:
+    table(caption="Máy Colab của từng lượt benchmark", df=pd.DataFrame([{"Range": name(m), "Số phiên Colab": so(r["sessions"]),
+                         "vCPU": ", ".join(map(str, r["cpus"])),
+                         "RAM (GiB)": ", ".join(so(x, 1) for x in r["ram_gib"]),
+                         "Đĩa trống lúc bắt đầu (GiB)": ", ".join(so(x) for x in r["disk_free_gib"]),
+                         "Python": ", ".join(r["python"]),
+                         "Hệ điều hành": ", ".join(x.split("-with-")[0] for x in r["platform"])}
+                        for m, r in MACHINES.items()]))
+    md("Mỗi phiên Colab tự ghi cấu hình máy vào `run.json` của lượt chạy (thư mục `benchmarks/<Range>/` "
+       "trên dataset nhóm). Cả 5 Range chạy trên cùng một loại máy Colab CPU, nên thời gian các Range so "
+       "sánh được với nhau. **Đơn vị:** RAM và dung lượng đĩa ở trang này tính theo hệ nhị phân "
+       "(1 MiB = 2²⁰ byte, 1 GiB = 2³⁰ byte); kích thước source ở trang Kết quả tính theo hệ thập phân "
+       "(1 MB = 10⁶ byte).")
+```
+
 Thời gian ở đây chủ yếu là **thời gian chờ theo giới hạn truy cập**, không phải
 thời gian tính toán: mỗi request tới arXiv phải cách nhau ít nhất 3,1 giây.
 
@@ -56,7 +76,7 @@ md("**Ước lượng trước khi chạy** (không phải số đo). Số reque
    "Version áp chót (Version cuối đã có trong kết quả lô). Chỉ riêng khoảng cách tối thiểu "
    "3,1 giây giữa các request đã cho thời gian dưới đây, chưa tính thời gian tải và chờ khi "
    "bị HTTP 429:")
-table(est, **{c: so for c in est.columns if c not in ("Range", "Giờ tối thiểu")},
+table(est, "Ước lượng số request arXiv và thời gian tối thiểu, trước khi chạy", **{c: so for c in est.columns if c not in ("Range", "Giờ tối thiểu")},
       **{"Giờ tối thiểu": lambda v: so(v, 1)})
 md("Ước lượng này giả sử Discovery gọi arXiv API như ở `m1-bench-v2`. Từ `m1-bench-v3`, metadata và "
    "ngày Version lấy từ snapshot (trang *Phương pháp thu thập*), nên lượt chạy thật chỉ còn request "
@@ -88,7 +108,7 @@ if not measured:
     md(f"**Chưa có số đo.** Chưa Range nào có kết quả benchmark trên Colab. "
        "Bảng dưới liệt kê các chỉ số đề yêu cầu; trang này tự điền số khi có snapshot "
        "kèm khối `benchmark`.")
-    table(pd.DataFrame({"Chỉ số đề yêu cầu": METRICS[2:], "Giá trị": ["chưa đo"] * (len(METRICS) - 2)}))
+    table(pd.DataFrame({"Chỉ số đề yêu cầu": METRICS[2:], "Giá trị": ["chưa đo"] * (len(METRICS) - 2)}), "Các chỉ số đề yêu cầu")
 else:
     cols = {}
     for m, b in measured.items():
@@ -99,7 +119,7 @@ else:
                          f"{secs(per['median'])} / {secs(per['max'], 0)}",
                          hours(b["discovery_seconds"]), mib(b["peak_rss_bytes"]), mib(b["mean_rss_bytes"]),
                          gib(b["peak_disk_bytes"]), gib(b.get("final_disk_bytes"))]
-    table(pd.DataFrame({"Chỉ số": METRICS, **cols}))
+    table(pd.DataFrame({"Chỉ số": METRICS, **cols}), "Hiệu năng crawl của từng Range trên Google Colab CPU")
     walls = [b["total_wall_seconds"] for b in measured.values()]
     if len(measured) == N_RANGES:
         total_md = (f"**Tổng thời gian chạy của hệ thống là tổng thời gian các Range: {hours(sum(walls))}**, "
@@ -155,7 +175,7 @@ if measured:
 :tags: [remove-input]
 if BENCHMARKS:
     TAGS = {"be9e7f9": "m1-bench-v2", "b0c2ff1": "m1-bench-v3", "6f00b0e": "m1-bench-v4", "4c734ce": "m1-bench-v5"}
-    table(pd.DataFrame([{"Range": name(m), "Tag": TAGS.get(b["commit"][:7], "—"), "Commit": f"`{b['commit'][:7]}`",
+    table(caption="Phiên bản Engine, thời gian Discovery và HTTP 429 của từng Range", df=pd.DataFrame([{"Range": name(m), "Tag": TAGS.get(b["commit"][:7], "—"), "Commit": f"`{b['commit'][:7]}`",
                          "Số phiên Colab": so(b["sessions"]),
                          "Discovery": hours(b["discovery_seconds"]),
                          "HTTP 429 khi tải source": so(b["http"]["http_429"]),

@@ -1,0 +1,105 @@
+{
+  "source": "benchmarks/<member>/<run_id>/<stamp>/run.json",
+  "ranges": {
+    "bao": {
+      "run_id": "2026-11-25T033456Z_4c734ce",
+      "sessions": 3,
+      "cpus": [
+        2
+      ],
+      "ram_gib": [
+        12.7
+      ],
+      "disk_free_gib": [
+        108
+      ],
+      "python": [
+        "3.13.18"
+      ],
+      "platform": [
+        "Linux-6.6.159+-x86_64-with-glibc2.39"
+      ],
+      "colab": true
+    },
+    "minh": {
+      "run_id": "2026-11-19T021031Z_6f00b0e",
+      "sessions": 2,
+      "cpus": [
+        2
+      ],
+      "ram_gib": [
+        12.7
+      ],
+      "disk_free_gib": [
+        108
+      ],
+      "python": [
+        "3.13.18"
+      ],
+      "platform": [
+        "Linux-6.6.159+-x86_64-with-glibc2.39"
+      ],
+      "colab": true
+    },
+    "nghiem": {
+      "run_id": "2026-11-25T152508Z_4c734ce",
+      "sessions": 2,
+      "cpus": [
+        2
+      ],
+      "ram_gib": [
+        12.7
+      ],
+      "disk_free_gib": [
+        108
+      ],
+      "python": [
+        "3.13.18"
+      ],
+      "platform": [
+        "Linux-6.6.159+-x86_64-with-glibc2.39"
+      ],
+      "colab": true
+    },
+    "hai": {
+      "run_id": "2026-11-16T022020Z_6f00b0e",
+      "sessions": 2,
+      "cpus": [
+        2
+      ],
+      "ram_gib": [
+        12.7
+      ],
+      "disk_free_gib": [
+        108
+      ],
+      "python": [
+        "3.13.18"
+      ],
+      "platform": [
+        "Linux-6.6.159+-x86_64-with-glibc2.39"
+      ],
+      "colab": true
+    },
+    "lieu": {
+      "run_id": "2026-11-19T150231Z_6f00b0e",
+      "sessions": 2,
+      "cpus": [
+        2
+      ],
+      "ram_gib": [
+        12.7
+      ],
+      "disk_free_gib": [
+        108
+      ],
+      "python": [
+        "3.13.18"
+      ],
+      "platform": [
+        "Linux-6.6.159+-x86_64-with-glibc2.39"
+      ],
+      "colab": true
+    }
+  }
+}
