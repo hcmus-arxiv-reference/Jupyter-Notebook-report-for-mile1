@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m1"))
 from m1data import *
+numbering("1.5")  # Hình/Bảng 1.5.n
 import plotly.express as px
 
 members = all_members()
@@ -31,7 +32,7 @@ chung. Trang này đặt kết quả của năm pipeline cạnh nhau. Mỗi dòn
 
 ```{code-cell} python
 :tags: [remove-input]
-table(pd.DataFrame([{"Mức kiểm chứng": k, "Ý nghĩa": v} for k, v in VERIFICATION.items()]))
+table(pd.DataFrame([{"Mức kiểm chứng": k, "Ý nghĩa": v} for k, v in VERIFICATION.items()]), "Các mức kiểm chứng số liệu")
 md("Số liệu nhóm ở trang *Kết quả thu thập* chỉ lấy từ snapshot của Engine chung, không lấy "
    "từ trang này. Các dòng ở đây mô tả pipeline ban đầu của từng thành viên, chỉ để so sánh, "
    "không cộng gộp với nhau.")
@@ -67,7 +68,7 @@ for m in members:
         "Dòng trích dẫn S2 TB/bài": per_ok(m, "raw_records"),
         "Dòng có arXiv ID TB/bài": per_ok(m, "with_arxiv_id"),
     })
-table(pd.DataFrame(rows))
+table(pd.DataFrame(rows), "Kết quả pipeline ban đầu của từng thành viên")
 ```
 
 Cột *Version trên arXiv (09/11)* là số Version tra lại trên arXiv API ngày
@@ -107,7 +108,7 @@ for m in members:
                  "Sau (TB/bài)": f"{so(after / n / 1e6, 2)} MB" if after else "chưa đo",
                  "Giảm": f"{so(100 * (1 - after / before), 2)}%" if before and after else "—",
                  "Ghi chú": "làm tròn từ file tóm tắt" if s.get("rounded") else ""})
-table(pd.DataFrame(rows))
+table(pd.DataFrame(rows), "Kích thước trung bình trước và sau khi bỏ hình theo pipeline")
 md("Trung bình ở đây chia cho 5.000 ID được giao để các dòng cùng mẫu số; vì vậy nó "
    "khác trung bình *trên Publication hoàn chỉnh* ở trang Kết quả thu thập.")
 ```
@@ -131,7 +132,7 @@ for m in members:
                      "RAM TB": f"{so(p['avg_rss_mib'], 1)} MiB" if p.get("avg_rss_mib") else "—",
                      "Ghi chú": p.get("note") or ""})
 if rows:
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Hiệu năng đã ghi nhận của từng pipeline")
 else:
     md("Chưa thành viên nào có số đo hiệu năng.")
 ```
@@ -143,7 +144,7 @@ else:
 stages = [("discovery", "Discovery"), ("source", "Source fetch"), ("references", "References"),
           ("retry", "Retry"), ("resume", "Resume / Manifest"), ("storage", "Lưu trữ / Export")]
 table(pd.DataFrame([{"Stage": label, **{m["name"]: m["pipeline"].get(key) or "—" for m in members}}
-                    for key, label in stages]))
+                    for key, label in stages]), "Cách làm theo từng Stage của từng pipeline")
 ```
 
 Từ bảng này, Engine chung giữ lại:

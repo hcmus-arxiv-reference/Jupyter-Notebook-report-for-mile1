@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m1"))
 from m1data import *
+numbering("1.4")  # Hình/Bảng 1.4.n
 ```
 
 ## Tác vụ chưa thành công
@@ -32,7 +33,7 @@ else:
     summary = (failures.assign(kind=failures["kind"].map(kinds), http_status=failures["http_status"].fillna("—"))
                .groupby(["Range", "kind", "status", "http_status"]).size().reset_index(name="Số tác vụ")
                .rename(columns={"kind": "Stage", "status": "Trạng thái", "http_status": "HTTP"}))
-    table(summary, **{"Số tác vụ": so})
+    table(summary, "Tác vụ chưa thành công theo Stage", **{"Số tác vụ": so})
 ```
 
 ```{code-cell} python
@@ -118,7 +119,7 @@ if ARXIV_VERSIONS:
              "Chênh lệch": ref[MEMBER_NAMES[m][0]]["versions"] - s["counts"]["expected_versions"]}
             for m, s in SNAPSHOTS.items() if MEMBER_NAMES.get(m, ("",))[0] in ref]
     if rows:
-        table(pd.DataFrame(rows), **{c: so for c in rows[0] if c not in ("Range", "Ngày snapshot")})
+        table(pd.DataFrame(rows), "Version kỳ vọng lúc crawl so với số Version hiện có trên arXiv", **{c: so for c in rows[0] if c not in ("Range", "Ngày snapshot")})
         md("Chênh lệch dương là Version arXiv nhận sau ngày crawl. Lượt crawl trên Colab "
            "(trang Hiệu năng) lấy lại danh sách Version tại thời điểm chạy.")
 ```

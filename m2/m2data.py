@@ -11,6 +11,8 @@ giá trị là ``None`` và trang ghi "chưa có số liệu" thay vì lỗi bui
 - ``bib_coverage/<member>.json``: nguồn bibliography của từng Version TeX trước/sau khôi phục
   (``scripts/measure_bib_coverage.py``); ``bib_coverage/sample_before.json`` là metrics export của
   bộ mẫu khi chưa dùng sidecar, để so với ``metrics/export.json``.
+- ``sentence_cases.json``: bộ tách câu và cách tách ngây thơ chấm trên 40 câu khó
+  (``scripts/sentence_cases.py``).
 - ``ranges/<member>.json``: metrics của ``scripts/parse_range.py --member`` trên toàn Range (có sidecar
   và root đã review), thêm ``version_status`` và ``failed_version_issues`` đếm từ ``log/versions.jsonl``.
 """
@@ -21,7 +23,7 @@ from pathlib import Path
 
 ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists())
 sys.path.insert(0, str(ROOT / "m1"))
-from m1data import COLOR_BASE, COLOR_MAIN, COLOR_SECOND, _load, details, md, pd, pt, show, so, table  # noqa: E402,F401  (dùng lại định dạng của M1)
+from m1data import COLOR_BASE, COLOR_MAIN, COLOR_SECOND, _load, details, md, numbering, pd, pt, sample_table, show, so, table  # noqa: E402,F401  (dùng lại định dạng của M1)
 
 DATA2 = ROOT / "data" / "m2"
 
@@ -35,6 +37,7 @@ def load(name):
 SOURCE = load("source_range_bao.json")
 LEAVES = load("leaves_ranges.json")
 BIBTEX = load("bibtex_sample.json")
+SENTENCE_CASES = load("sentence_cases.json")
 # Số Element theo kind trong bảng elements (sau khử trùng lặp) của lượt parse cuối, mỗi Range một mục.
 ELEMENT_KINDS = load("element_kinds.json")
 METRICS = {p.stem: _load(p) for p in sorted((DATA2 / "metrics").glob("*.json"))}
