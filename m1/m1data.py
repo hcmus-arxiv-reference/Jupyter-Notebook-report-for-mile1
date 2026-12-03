@@ -9,6 +9,9 @@ Chỉ đọc file trong ``data/m1/``; không gọi mạng, không đọc corpus 
 - ``members/<github>.json``: số liệu tự báo cáo của pipeline ban đầu từng thành viên.
   Chỉ trang So sánh pipeline đọc tầng này; hai tầng không cộng gộp với nhau.
 - ``arxiv_versions.json``: số Version hiện có trên arXiv của từng Range, để đối chiếu.
+- ``hf_tables.json``: kiểm tra bảng ``papers``/``references`` đúng như bản đã nộp lên Hugging Face
+  (``scripts/hf_tables.py``). Snapshot đếm trên bảng của lượt crawl sinh ra snapshot, có thể khác
+  bản đã nộp (Range 2409.08594 lấy snapshot từ lượt benchmark Colab).
 """
 from __future__ import annotations
 
@@ -57,6 +60,8 @@ BENCHMARKS = {p.parent.name: _load(p) for p in sorted((DATA / "benchmark").glob(
 _samples = [pd.read_csv(p).assign(member=p.parent.name)
             for p in sorted((DATA / "benchmark").glob("*/benchmark_samples_all.csv"))]
 SAMPLES = pd.concat(_samples, ignore_index=True) if _samples else None
+
+HF_TABLES = _load(DATA / "hf_tables.json")
 
 _ARXIV = DATA / "arxiv_versions.json"
 ARXIV_VERSIONS = _load(_ARXIV) if _ARXIV.exists() else None

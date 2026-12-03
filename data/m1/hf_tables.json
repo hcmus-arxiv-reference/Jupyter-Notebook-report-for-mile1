@@ -1,0 +1,396 @@
+{
+  "source": "tables/<member>/{papers,references}.parquet",
+  "hf_commit": "9c18625",
+  "ranges": {
+    "bao": {
+      "papers": {
+        "valid": true,
+        "rows": 5000,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "revised_dates",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "references": {
+        "valid": true,
+        "rows": 94520,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "ref_submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_s2_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "minh": {
+      "papers": {
+        "valid": true,
+        "rows": 4981,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "revised_dates",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "references": {
+        "valid": true,
+        "rows": 102667,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "ref_submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_s2_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "nghiem": {
+      "papers": {
+        "valid": true,
+        "rows": 4996,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "revised_dates",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "references": {
+        "valid": true,
+        "rows": 93270,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "ref_submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_s2_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "hai": {
+      "papers": {
+        "valid": true,
+        "rows": 5000,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "revised_dates",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "references": {
+        "valid": true,
+        "rows": 86615,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "ref_submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_s2_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "lieu": {
+      "papers": {
+        "valid": true,
+        "rows": 5000,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "revised_dates",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "venue",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      },
+      "references": {
+        "valid": true,
+        "rows": 105875,
+        "duplicate_keys": 0,
+        "outside_range": 0,
+        "fields": [
+          {
+            "name": "arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_arxiv_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "ref_title",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_authors",
+            "type": "list<element: string>",
+            "nullable": true
+          },
+          {
+            "name": "ref_submission_date",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ref_s2_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    }
+  }
+}
