@@ -177,7 +177,7 @@ Hiệu năng của M1.
 (do-tren-colab)=
 ### Đo trên Google Colab CPU
 
-Range 2409.18594–2410.03024 được chạy lại trên Google Colab CPU ngày 30/11, cùng commit `2ff0e3d`,
+Range của Minh được chạy lại trên Google Colab CPU ngày 30/11, cùng commit `2ff0e3d`,
 cùng sidecar bibliography và root đã review như lượt chính thức. Colab chỉ có 2 vCPU nên lượt này
 chạy một tiến trình (`--workers 1`); RAM đo bằng `getrusage` của tiến trình chạy parse. Số liệu và log
 nằm ở thư mục `benchmarks-m2/minh/2026-11-30T162255258402Z/` trên dataset nhóm.
@@ -202,7 +202,7 @@ if COLAB and "minh" in RANGES:
         ("Element sau khử trùng lặp", so(c["elements_after_dedup"]), so(mac["elements_after_dedup"])),
         ("BibTeX entry sau khử trùng lặp", so(c["bibtex_entries_after_dedup"]), so(mac["bibtex_entries_after_dedup"])),
     ]
-    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]), "Range 2409.18594–2410.03024 trên Colab CPU và trên MacBook")
+    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]), "Range của Minh trên Colab CPU và trên MacBook")
     md(f"Trên Colab, thời gian parse gấp {so(c['elapsed_seconds'] / mac['elapsed_seconds'], 1)} lần MacBook; "
        "hai lượt khác cả loại máy lẫn số tiến trình (1 so với 6), nên tỉ số này không phải tốc độ của riêng một máy.")
 else:

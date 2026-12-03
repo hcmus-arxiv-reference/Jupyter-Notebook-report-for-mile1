@@ -35,14 +35,16 @@ MEMBER_NAMES = {"bao": ("NTBao-coder", "Bảo"), "minh": ("nhminh107", "Minh"),
 N_RANGES = len(MEMBER_NAMES)  # số Range được giao cho nhóm
 
 
-# Báo cáo gọi Range theo dải arXiv ID, không theo tên người chạy.
-RANGE_LABELS = {"bao": "2508.02872–2508.07871", "minh": "2409.18594–2410.03024",
-                "nghiem": "2409.08594–2409.13593", "hai": "2412.08848–2412.13847",
-                "lieu": "2410.08025–2410.13024"}
+# Dải arXiv ID của từng Range (hai đầu đều tính); bảng Thành viên ở trang đầu ghi lại các dải này.
+RANGE_IDS = {"bao": "2508.02872–2508.07871", "minh": "2409.18594–2410.03024",
+             "nghiem": "2409.08594–2409.13593", "hai": "2412.08848–2412.13847",
+             "lieu": "2410.08025–2410.13024"}
+# Báo cáo gọi Range theo tên thành viên phụ trách: dải ID dài làm tràn chữ trong bảng và trục hình.
+RANGE_LABELS = {k: v[1] for k, v in MEMBER_NAMES.items()}
 
 
 def name(key):
-    """Nhãn hiển thị của một Range: dải arXiv ID (hai đầu đều tính)."""
+    """Nhãn hiển thị của một Range: tên thành viên phụ trách (dải ID ở ``RANGE_IDS``)."""
     return RANGE_LABELS.get(key, key)
 
 

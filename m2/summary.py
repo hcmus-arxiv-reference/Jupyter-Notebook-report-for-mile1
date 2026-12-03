@@ -175,6 +175,6 @@ def reconcile():
     if notes:
         text += (" Cột cuối lệch ở " + "; ".join(notes) + ". Parser chỉ nhận Publication có file metadata "
                  "trong corpus đã nộp (`parse_range.py --member`), còn snapshot M1 đếm mọi Publication tìm "
-                 "thấy; Range 2409.08594–2409.13593 còn lấy snapshot từ lượt benchmark Colab thay vì lượt "
+                 "thấy; Range của Nghiêm còn lấy snapshot từ lượt benchmark Colab thay vì lượt "
                  "crawl đã nộp (trang Kết quả thu thập). Các Version này không vào mẫu số của M2.")
     md(text)
