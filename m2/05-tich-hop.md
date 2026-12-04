@@ -216,6 +216,13 @@ Trên Colab (Linux, phân biệt hoa thường), notebook khôi phục file còn
 và Version parse bình thường. Các số còn lại lệch đúng phần của Version này (+1 Version, +502 Element,
 +99 BibTeX entry).
 
+Rà lại cả 5 Range thấy thêm 5 Version cùng nguyên nhân: 2410.09132 v2 (Range của Liệu) và 2409.09586 v1,
+2409.09813 v1, 2409.10672 v1, v2 (Range của Nghiêm). Ngày 4/12, ba Range bị ảnh hưởng được chạy lại trên một ổ
+phân biệt hoa thường, cùng commit `2ff0e3d`, với file còn thiếu khôi phục từ `raw/`. Bảng mới chỉ khác bảng ngày
+30/11 ở 4 Publication chứa 6 Version này: +6 Version, +2.115 Element, +2.313 cạnh `hierarchy`, +314 BibTeX entry;
+không Version nào khác đổi trạng thái và số Version lỗi không đổi. Dataset nhóm (commit `4bb9919`) dùng bảng này.
+Số đếm và số hiệu năng trên trang này vẫn là của lượt 30/11.
+
 ### Độ phủ Version của từng Publication
 
 Độ phủ của một Publication là số Version đã xử lý chia cho số Version trong metadata. Version
