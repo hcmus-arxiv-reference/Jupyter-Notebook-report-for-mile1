@@ -155,9 +155,20 @@ if ELEMENT_KINDS:
     fig.update_layout(
         title=(f"{KIND_LABEL[lead[0]]} chiếm {so(100 * lead[1] / total, 1)}% Element; "
                f"{KIND_LABEL[second[0]].lower()} đứng thứ hai với {so(100 * second[1] / total, 1)}%"),
-        xaxis_title="Triệu Element (sau khử trùng lặp, 5 Range)", height=460, showlegend=False)
+        xaxis_title="Triệu Element (sau khử trùng lặp)", height=460, showlegend=False)
     fig.update_xaxes(range=[0, pairs[-1][1] / 1e6 * 1.35])
-    show(fig, top=40)
+    # Chọn một Range: cùng thứ tự loại nút, số và tỉ lệ của Range đó (trục ngang tự co giãn).
+    def kind_view(counts):
+        n = sum(counts.values()) or 1
+        return [dict(x=[counts.get(k, 0) / 1e6 for k, _ in pairs],
+                     text=[f"{so(counts.get(k, 0))} · {so(100 * counts.get(k, 0) / n, 1)}%" for k, _ in pairs],
+                     customdata=[so(counts.get(k, 0)) for k, _ in pairs])]
+    views = [(ALL_RANGES, kind_view(count))]
+    views += [(MEMBER_NAME[m], kind_view(ELEMENT_KINDS["ranges"][m]["kinds"]))
+              for m in MEMBER_ORDER if m in ELEMENT_KINDS["ranges"]]
+    range_menu_views(fig, views)
+    fig.update_xaxes(autorange=True, range=None)
+    show(fig, top=80)
     structure = sum(count[k] for k in ("chapter", "section", "subsection", "subsubsection", "paragraph"))
     md(f"Tổng {so(total)} Element, khớp số sau khử trùng lặp ở trên. Nút khung mục (chapter tới paragraph) "
        f"chỉ chiếm {pt(structure, total)}; phần lớn bảng là lá (câu, công thức, hình).")
@@ -235,8 +246,18 @@ if RANGES:
     order = ["100%", "50–99%", "1–49%", "0%"]
     cov = pd.DataFrame([{"Range": MEMBER_NAME[m], "Độ phủ": k, "Số Publication": n}
                         for m, r in RANGES.items() for k, n in r["publication_coverage"].items()])
-    show(px.bar(cov, x="Range", y="Số Publication", color="Độ phủ",
-                category_orders={"Độ phủ": order}, title="Độ phủ Version của từng Publication"))
+    cov["Tổng"] = cov.groupby("Range")["Số Publication"].transform("sum")
+    cov["Tỉ lệ"] = 100 * cov["Số Publication"] / cov["Tổng"]
+    fig = px.bar(cov, x="Range", y="Số Publication", color="Độ phủ", custom_data=["Tổng", "Tỉ lệ"],
+                 category_orders={"Độ phủ": order}, title="Độ phủ Version của từng Publication")
+    fig.update_traces(hovertemplate="%{x} · độ phủ %{fullData.name}<br>%{y:,} / %{customdata[0]:,} Publication "
+                                    "(%{customdata[1]:.1f}%)<extra></extra>")
+    fig.update_layout(separators=",.")
+    views = [(ALL_RANGES, [dict(x=t.x, y=t.y, customdata=t.customdata) for t in fig.data])]
+    for r in cov["Range"].unique():
+        views.append((r, [dict(x=[x for x in t.x if x == r], y=[y for x, y in zip(t.x, t.y) if x == r],
+                               customdata=[c for x, c in zip(t.x, t.customdata) if x == r]) for t in fig.data]))
+    show(range_menu_views(fig, views), top=90)
     pubs = sum(r["publications_total"] for r in RANGES.values())
     count = {k: sum(r["publication_coverage"][k] for r in RANGES.values()) for k in order}
     md(f"{pt(count['100%'], pubs)} Publication có mọi Version được xử lý; {so(count['50–99%'] + count['1–49%'])} Publication được xử lý một "
@@ -277,7 +298,15 @@ if RANGES:
                       xaxis_title="Số Version có mã này (một Version có thể mang nhiều mã)",
                       height=380, bargap=0.3)
     fig.update_xaxes(range=[0, lead[1] * 1.15])
-    show(fig)
+    # Chọn một Range: cùng 8 mã, số Version lỗi mang mã đó trong Range.
+    codes = [code for code, _ in top][::-1]
+    def issue_view(counts):
+        return [dict(x=[counts.get(c, 0) for c in codes], text=[so(counts.get(c, 0)) for c in codes])]
+    views = [(ALL_RANGES, issue_view(dict(total)))]
+    views += [(MEMBER_NAME[m], issue_view(RANGES[m]["failed_version_issues"])) for m in MEMBER_ORDER if m in RANGES]
+    range_menu_views(fig, views)
+    fig.update_xaxes(autorange=True, range=None)
+    show(fig, top=80)
     details("Ý nghĩa từng mã", pd.DataFrame([{"Mã": f"`{code}`", "Ý nghĩa": ISSUE_LABEL.get(code, ""),
                                              "Version": so(n), "Tỉ lệ trên Version lỗi": pt(n, failed)}
                                             for code, n in top]))

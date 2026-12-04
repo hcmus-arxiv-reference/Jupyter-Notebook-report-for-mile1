@@ -220,10 +220,11 @@ for m, b in BENCHMARKS.items():
 :tags: [remove-input]
 if SAMPLES is not None:
     s = SAMPLES.assign(gio=SAMPLES["t_seconds"] / 3600, **{"Range": SAMPLES["member"].map(name)})
-    show(px.line(s, x="gio", y="rss_mb", color="Range",
-                 labels={"gio": "Thời gian chạy (giờ)", "rss_mb": "RAM (MiB)"},
-                 title="RAM của cả cây tiến trình theo thời gian"))
-    show(px.line(s, x="gio", y="disk_mb", color="Range",
-                 labels={"gio": "Thời gian chạy (giờ)", "disk_mb": "Đĩa (MiB)"},
-                 title="Dung lượng thư mục dữ liệu theo thời gian"))
+    for col, unit, title in (("rss_mb", "RAM (MiB)", "RAM của cả cây tiến trình theo thời gian"),
+                             ("disk_mb", "Đĩa (MiB)", "Dung lượng thư mục dữ liệu theo thời gian")):
+        fig = px.line(s, x="gio", y=col, color="Range", labels={"gio": "Thời gian chạy (giờ)", col: unit},
+                      title=title)
+        fig.update_traces(hovertemplate="%{fullData.name} · %{x:.2f} giờ<br>%{y:,.0f} MiB<extra></extra>")
+        fig.update_layout(separators=",.")
+        show(range_menu_traces(fig), top=90)
 ```
