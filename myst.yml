@@ -44,6 +44,7 @@ project:
     - title: "Milestone 3: Ghép BibTeX với Reference"
       children:
         - file: m3/01-gan-nhan.md
+        - file: m3/02-dac-trung-mo-hinh-mrr.md
 
 site:
   # Ghim theme: mystmd 1.5.0 không chạy được bản book-theme mới hơn 1.4.1 (build treo).
