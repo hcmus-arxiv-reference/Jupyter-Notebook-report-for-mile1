@@ -57,23 +57,26 @@ requirements()
 
 ## Luồng dữ liệu
 
-:::{figure} images/pipeline-m1-m3.svg
-:label: fig-pipeline-m1-m3
-:alt: Sơ đồ luồng dữ liệu: arXiv và Semantic Scholar vào Engine crawl, tạo corpus thô và bảng papers, references; Parser M2 tạo elements, hierarchy, bibtex; mô hình Matching tạo predictions; sáu bảng của năm Range được gộp thành dataset Hugging Face.
+```{code-cell} python
+:tags: [remove-input]
+figure_caption("Luồng dữ liệu từ M1 đến M3")
+```
 
-Luồng dữ liệu từ M1 đến M3. Mỗi thành viên chạy cùng codebase trên Range của mình; bước cuối
-gộp 6 bảng của 5 Range thành dataset nộp. Sơ đồ vẽ theo code ở commit `f1972ad` của repo code.
-:::
+![Sơ đồ luồng dữ liệu: arXiv và Semantic Scholar vào Engine crawl, tạo corpus thô và bảng papers, references; Parser M2 tạo elements, hierarchy, bibtex; mô hình Matching tạo predictions; sáu bảng của năm Range được gộp thành dataset Hugging Face.](images/pipeline-m1-m3.svg)
+
+Mỗi thành viên chạy cùng codebase trên Range của mình; bước cuối gộp 6 bảng của 5 Range thành dataset nộp. Sơ đồ vẽ theo code ở commit `f1972ad` của repo code.
 
 ## Tổ chức dữ liệu
 
-:::{figure} images/erd-six-tables.svg
-:label: fig-erd-six-tables
-:alt: Sơ đồ quan hệ sáu bảng: references, elements, hierarchy, bibtex trỏ về papers qua arxiv_id; hierarchy trỏ hai lần vào elements qua element_id và parent_id; predictions ứng với một dòng bibtex qua (arxiv_id, citation_key) và lấy cand_1..cand_5 từ references.ref_arxiv_id.
+```{code-cell} python
+:tags: [remove-input]
+figure_caption("Sáu bảng của dataset")
+```
 
-Sáu bảng của dataset, theo `src/common/schema.py` ở commit `f1972ad`. `papers` là bảng trung tâm;
+![Sơ đồ quan hệ sáu bảng: references, elements, hierarchy, bibtex trỏ về papers qua arxiv_id; hierarchy trỏ hai lần vào elements qua element_id và parent_id; predictions ứng với một dòng bibtex qua (arxiv_id, citation_key) và lấy cand_1..cand_5 từ references.ref_arxiv_id.](images/erd-six-tables.svg)
+
+Sơ đồ vẽ theo `src/common/schema.py` ở commit `f1972ad` của repo code. `papers` là bảng trung tâm;
 `predictions` ứng với từng BibTeX entry và chọn ứng viên trong `references` của cùng bài.
-:::
 
 ## Thành viên
 

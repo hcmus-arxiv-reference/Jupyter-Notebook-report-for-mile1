@@ -41,6 +41,17 @@ Vì vậy nhóm có thể chạy M2 nhiều lần trong lúc crawl. Mỗi lần 
 
 ```{code-cell} python
 :tags: [remove-input]
+figure_caption("Mỗi Publication chỉ được parse lại khi khóa checkpoint đổi; khớp khóa thì dùng lại kết quả cũ")
+```
+
+![Lưu đồ checkpoint: tính khóa sha256 từ metadata và receipt mọi Version; nếu done.json khớp khóa và phiên bản module thì dùng lại export.json; nếu không thì kiểm Version đã xác minh, parse, xuất và kiểm bất biến, lưu checkpoint. Version chưa về được ghi missing; vi phạm bất biến ghi publication_error, không lưu checkpoint. Mọi nhánh gộp theo thứ tự arXiv ID.](../images/checkpoint-m2.svg)
+
+Sơ đồ vẽ theo `src/parse/pipeline.py` ở commit `a58f8f1` của repo code. Nhánh xanh là đường nhanh:
+không gói nào chạy lại. Bài gặp `publication_error` không được lưu checkpoint nên được thử lại ở lần
+chạy sau.
+
+```{code-cell} python
+:tags: [remove-input]
 if PERF and "incremental" in PERF:
     inc = PERF["incremental"]
     md(f"**Thử nghiệm trên Range {MEMBER_NAME[PERF['range']]}.** Lần 1 chạy nửa đầu Range "

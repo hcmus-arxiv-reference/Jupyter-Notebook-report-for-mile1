@@ -132,6 +132,15 @@ def _caption(kind, text):
             if head or body else "")
 
 
+def figure_caption(text):
+    """Chú thích có số cho một hình tĩnh (ảnh SVG chèn bằng Markdown ngay sau ô này).
+
+    Ảnh phải nằm trong Markdown để MyST chép nó vào bản build; ô code chỉ in dòng
+    "Hình <chương>.<trang>.<n>" để hình tĩnh và hình Plotly dùng chung một dãy số.
+    """
+    display(HTML(_caption("figure", text)))
+
+
 PLOTLY_CDN = "https://cdn.plot.ly/plotly-3.7.0.min.js"
 
 
