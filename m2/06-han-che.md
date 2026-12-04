@@ -72,6 +72,9 @@ md(f"Trong số Version \"khai báo nhưng thiếu\", còn {pt(missing - recover
 - Độ đúng cấp mục mới đo trên 30 Version duyệt tay trước ADR 0005 (98,3% heading, trang
   [Source và Structure](02-source-structure.md)), chưa đo lại. Chưa có nhãn tay để đo ranh giới câu.
 - Bảng `bibtex` chỉ giữ entry được cite (C12, chốt 20/11; xem [Normalize và BibTeX](04-normalize-bibtex.md)).
+- **Bibliography chưa đọc được.** File `.bbl` style ACM, Springer (tiêu đề trong macro riêng), amsrefs và
+  `\harvarditem`, cùng các danh sách có cấu trúc hoặc gõ tay trong Version không có bibliography, chưa vào bảng
+  `bibtex`; số đo và cách đã thử ở [Khôi phục bibliography](055-khoi-phuc-bibliography.md).
 - **Môi trường ngoài danh sách được gom thành một Sentence.** Môi trường định lý do tác giả đặt tên
   (`prop`, `lem`, `defn`, …), `algorithm`, `widetext`, `frontmatter`, `minipage`, `tcolorbox` được giữ nguyên
   thành một lá `sentence`; câu bên trong không được tách, công thức khối và danh sách bên trong không thành

@@ -1,0 +1,401 @@
+{
+ "by_class": {
+  "cite_without_list": 0,
+  "declared_other": 9,
+  "handwritten": 15,
+  "no_citation": 1,
+  "structured": 13
+ },
+ "format": 1,
+ "member": "minh",
+ "rows": [
+  {
+   "arxiv_id": "2409.18699",
+   "cite_keys": 59,
+   "cite_keys_resolved": 59,
+   "class": "structured",
+   "entries": 59,
+   "version": "v2",
+   "with_arxiv_id": 2,
+   "with_doi": 0,
+   "with_title": 59,
+   "with_year": 58
+  },
+  {
+   "arxiv_id": "2409.18774",
+   "cite_keys": 0,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2409.18830",
+   "cite_keys": 19,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2409.19036",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 26,
+   "version": "v1",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_year": 22
+  },
+  {
+   "arxiv_id": "2409.19036",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 26,
+   "version": "v2",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_year": 22
+  },
+  {
+   "arxiv_id": "2409.19036",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 26,
+   "version": "v3",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_year": 22
+  },
+  {
+   "arxiv_id": "2409.19036",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 26,
+   "version": "v4",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_year": 22
+  },
+  {
+   "arxiv_id": "2409.19036",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 26,
+   "version": "v5",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_year": 22
+  },
+  {
+   "arxiv_id": "2409.19211",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 3,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 0,
+   "with_year": 1
+  },
+  {
+   "arxiv_id": "2409.19326",
+   "cite_keys": 6,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2409.19376",
+   "cite_keys": 26,
+   "cite_keys_resolved": 25,
+   "class": "structured",
+   "entries": 26,
+   "version": "v1",
+   "with_arxiv_id": 3,
+   "with_doi": 17,
+   "with_title": 26,
+   "with_year": 25
+  },
+  {
+   "arxiv_id": "2409.19644",
+   "cite_keys": 26,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2409.19644",
+   "cite_keys": 27,
+   "class": "declared_other",
+   "version": "v2"
+  },
+  {
+   "arxiv_id": "2409.19695",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 39,
+   "version": "v1",
+   "with_arxiv_id": 2,
+   "with_doi": 0,
+   "with_year": 37
+  },
+  {
+   "arxiv_id": "2409.19695",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 39,
+   "version": "v2",
+   "with_arxiv_id": 2,
+   "with_doi": 0,
+   "with_year": 37
+  },
+  {
+   "arxiv_id": "2409.19848",
+   "cite_keys": 4,
+   "cite_keys_resolved": 4,
+   "class": "structured",
+   "entries": 4,
+   "version": "v1",
+   "with_arxiv_id": 1,
+   "with_doi": 0,
+   "with_title": 4,
+   "with_year": 3
+  },
+  {
+   "arxiv_id": "2409.19896",
+   "cite_keys": 10,
+   "cite_keys_resolved": 10,
+   "class": "structured",
+   "entries": 10,
+   "version": "v1",
+   "with_arxiv_id": 1,
+   "with_doi": 7,
+   "with_title": 10,
+   "with_year": 10
+  },
+  {
+   "arxiv_id": "2409.19973",
+   "cite_keys": 55,
+   "cite_keys_resolved": 55,
+   "class": "structured",
+   "entries": 55,
+   "version": "v1",
+   "with_arxiv_id": 6,
+   "with_doi": 1,
+   "with_title": 46,
+   "with_year": 54
+  },
+  {
+   "arxiv_id": "2409.20262",
+   "cite_keys": 28,
+   "class": "declared_other",
+   "version": "v5"
+  },
+  {
+   "arxiv_id": "2410.00065",
+   "cite_keys": 23,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2410.00108",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 90,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 0,
+   "with_year": 89
+  },
+  {
+   "arxiv_id": "2410.00216",
+   "cite_keys": 43,
+   "cite_keys_resolved": 43,
+   "class": "structured",
+   "entries": 46,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 2,
+   "with_title": 39,
+   "with_year": 44
+  },
+  {
+   "arxiv_id": "2410.00397",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 14,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 0,
+   "with_year": 14
+  },
+  {
+   "arxiv_id": "2410.00538",
+   "cite_keys": 59,
+   "class": "declared_other",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2410.00665",
+   "cite_keys": 63,
+   "class": "declared_other",
+   "version": "v2"
+  },
+  {
+   "arxiv_id": "2410.00870",
+   "cite_keys": 13,
+   "cite_keys_resolved": 13,
+   "class": "structured",
+   "entries": 13,
+   "version": "v1",
+   "with_arxiv_id": 1,
+   "with_doi": 0,
+   "with_title": 13,
+   "with_year": 12
+  },
+  {
+   "arxiv_id": "2410.00870",
+   "cite_keys": 14,
+   "cite_keys_resolved": 14,
+   "class": "structured",
+   "entries": 14,
+   "version": "v2",
+   "with_arxiv_id": 1,
+   "with_doi": 0,
+   "with_title": 14,
+   "with_year": 13
+  },
+  {
+   "arxiv_id": "2410.00870",
+   "cite_keys": 16,
+   "cite_keys_resolved": 16,
+   "class": "structured",
+   "entries": 16,
+   "version": "v3",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_title": 16,
+   "with_year": 16
+  },
+  {
+   "arxiv_id": "2410.00943",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 12,
+   "version": "v1",
+   "with_arxiv_id": 8,
+   "with_doi": 0,
+   "with_year": 10
+  },
+  {
+   "arxiv_id": "2410.01151",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 24,
+   "version": "v1",
+   "with_arxiv_id": 2,
+   "with_doi": 21,
+   "with_year": 24
+  },
+  {
+   "arxiv_id": "2410.01746",
+   "cite_keys": 15,
+   "cite_keys_resolved": 15,
+   "class": "structured",
+   "entries": 15,
+   "version": "v1",
+   "with_arxiv_id": 2,
+   "with_doi": 0,
+   "with_title": 15,
+   "with_year": 15
+  },
+  {
+   "arxiv_id": "2410.01746",
+   "cite_keys": 17,
+   "cite_keys_resolved": 17,
+   "class": "structured",
+   "entries": 17,
+   "version": "v2",
+   "with_arxiv_id": 3,
+   "with_doi": 0,
+   "with_title": 17,
+   "with_year": 17
+  },
+  {
+   "arxiv_id": "2410.01746",
+   "cite_keys": 19,
+   "cite_keys_resolved": 19,
+   "class": "structured",
+   "entries": 19,
+   "version": "v3",
+   "with_arxiv_id": 2,
+   "with_doi": 0,
+   "with_title": 19,
+   "with_year": 19
+  },
+  {
+   "arxiv_id": "2410.01927",
+   "cite_keys": 0,
+   "class": "no_citation",
+   "version": "v1"
+  },
+  {
+   "arxiv_id": "2410.02290",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 12,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 0,
+   "with_year": 12
+  },
+  {
+   "arxiv_id": "2410.02354",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 39,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 0,
+   "with_year": 39
+  },
+  {
+   "arxiv_id": "2410.02356",
+   "cite_keys": 0,
+   "class": "handwritten",
+   "entries": 60,
+   "version": "v1",
+   "with_arxiv_id": 2,
+   "with_doi": 1,
+   "with_year": 58
+  },
+  {
+   "arxiv_id": "2410.02734",
+   "cite_keys": 10,
+   "cite_keys_resolved": 10,
+   "class": "structured",
+   "entries": 10,
+   "version": "v1",
+   "with_arxiv_id": 0,
+   "with_doi": 5,
+   "with_title": 10,
+   "with_year": 10
+  }
+ ],
+ "split": {
+  "handwritten": {
+   "entries": 462,
+   "median_entries": 26,
+   "versions_with_entries": 15,
+   "with_arxiv_id": 31,
+   "with_doi": 22,
+   "with_year": 431
+  },
+  "structured": {
+   "cite_keys": 301,
+   "cite_keys_resolved": 300,
+   "entries": 304,
+   "median_entries": 16,
+   "versions_with_entries": 13,
+   "with_arxiv_id": 25,
+   "with_doi": 32,
+   "with_title": 288,
+   "with_year": 296
+  }
+ },
+ "versions": 38
+}
