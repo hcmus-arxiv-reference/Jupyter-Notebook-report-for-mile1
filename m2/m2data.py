@@ -11,6 +11,10 @@ giá trị là ``None`` và trang ghi "chưa có số liệu" thay vì lỗi bui
 - ``bib_coverage/<member>.json``: nguồn bibliography của từng Version TeX trước/sau khôi phục
   (``scripts/measure_bib_coverage.py``); ``bib_coverage/sample_before.json`` là metrics export của
   bộ mẫu khi chưa dùng sidecar, để so với ``metrics/export.json``.
+- ``no_bibliography/<member>.json``: Version TeX không có bibliography, chia nhóm và tách danh sách gõ tay
+  thành entry (``scripts/classify_no_bibliography.py``, repo code #107).
+- ``bbl_conversion/<member>.json``: số record của mọi file ``.bbl`` trong sidecar mà bộ đọc của Parser chuyển
+  thành entry (``scripts/measure_bbl_conversion.py``, repo code #107); ``rows`` chỉ giữ file chưa chuyển đủ.
 - ``sentence_cases.json``: bộ tách câu và cách tách ngây thơ chấm trên 40 câu khó
   (``scripts/sentence_cases.py``).
 - ``ranges/<member>.json``: metrics của ``scripts/parse_range.py --member`` trên toàn Range (có sidecar
@@ -42,6 +46,8 @@ SENTENCE_CASES = load("sentence_cases.json")
 ELEMENT_KINDS = load("element_kinds.json")
 METRICS = {p.stem: _load(p) for p in sorted((DATA2 / "metrics").glob("*.json"))}
 BIBCOV = {p.stem: _load(p) for p in sorted((DATA2 / "bib_coverage").glob("*.json"))}
+NOBIB = {p.stem: _load(p) for p in sorted((DATA2 / "no_bibliography").glob("*.json"))}
+BBLCONV = {p.stem: _load(p) for p in sorted((DATA2 / "bbl_conversion").glob("*.json"))}
 MEMBER_ORDER = ["bao", "minh", "nghiem", "hai", "lieu"]
 # Báo cáo gọi Range theo tên thành viên phụ trách (cùng nhãn với chương M1).
 MEMBER_NAME = dict(RANGE_LABELS)
