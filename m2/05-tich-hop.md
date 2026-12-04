@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.5")  # Hình/Bảng 2.5.n
 import plotly.express as px
 ```
 
@@ -67,14 +68,14 @@ if RANGES:
             "Element trước → sau khử trùng lặp": f"{so(r['elements_before_dedup'])} → {so(r['elements_after_dedup'])}",
             "BibTeX entry trước → sau": f"{so(r['bibtex_entries_before_dedup'])} → {so(r['bibtex_entries_after_dedup'])}",
             "Thời gian (phút)": so(r["elapsed_seconds"] / 60),
-            "RAM đỉnh tiến trình chính (MB)": so(r["peak_rss_mb"]),
-            "RAM đỉnh một tiến trình con (MB)": so(r.get("peak_rss_children_mb", 0)),
-            "Đầu ra (MB)": so(r["output_dir_size_mb"]),
+            "RAM đỉnh tiến trình chính (MiB)": so(r["peak_rss_mb"]),
+            "RAM đỉnh một tiến trình con (MiB)": so(r.get("peak_rss_children_mb", 0)),
+            "Đầu ra (MiB)": so(r["output_dir_size_mb"]),
         }
     rows = [row(MEMBER_NAME[m], r) for m, r in RANGES.items()]
     if len(RANGES) == len(MEMBER_ORDER):
         rows.append(row("Tổng", tot))
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Số liệu đề yêu cầu trên từng Range")
     md(f"Độ phủ Version: mọi Version trong metadata đều có một dòng log; "
        f"{so(tot['versions_empty_non_tex'])} Version không có TeX được ghi bản ghi rỗng. "
        f"Thời gian tổng là tổng thời gian chạy của các Range, cùng cách tính với M1. "
@@ -115,10 +116,112 @@ if len(RANGES) == len(MEMBER_ORDER):
        "được cite (C12), trong khi số *trước* đếm mọi entry đọc được từ các file `.bib` dùng chung.")
 ```
 
-Số hiệu năng đo trên MacBook (Apple silicon, 24 GB RAM) ngày 27/11, chạy song song 6 tiến trình
-(`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)), không phải Google Colab CPU
-như đề quy định cho benchmark; thời gian và RAM trên Colab sẽ khác. Tiến trình chính giữ kết quả của
+### Đối soát số
+
+Mỗi dòng kiểm các phép cộng của một Range ngay lúc build, trên đúng các file số liệu mà những bảng
+khác trong báo cáo đọc.
+
+```{code-cell} python
+:tags: [remove-input]
+from summary import reconcile
+if RANGES:
+    reconcile()
+```
+
+### Bảng `elements` gồm những loại nút nào
+
+```{code-cell} python
+:tags: [remove-input]
+if ELEMENT_KINDS:
+    import plotly.graph_objects as go
+    from collections import Counter
+    KIND_LABEL = {"sentence": "Câu (sentence)", "formula": "Công thức khối (formula)",
+                  "figure": "Hình, bảng (figure)", "item": "Mục danh sách (item)",
+                  "itemize": "Danh sách (itemize)", "section": "Section", "subsection": "Subsection",
+                  "subsubsection": "Subsubsection", "paragraph": "Paragraph", "chapter": "Chapter",
+                  "document": "Gốc Version (document)"}
+    count = Counter()
+    for r in ELEMENT_KINDS["ranges"].values():
+        count.update(r["kinds"])
+    total = sum(count.values())
+    pairs = sorted(count.items(), key=lambda kv: kv[1])
+    fig = go.Figure(go.Bar(
+        x=[n / 1e6 for _, n in pairs], y=[KIND_LABEL.get(k, k) for k, _ in pairs], orientation="h",
+        marker_color=COLOR_MAIN,
+        text=[f"{so(n)} · {so(100 * n / total, 1)}%" for _, n in pairs], textposition="outside",
+        customdata=[so(n) for _, n in pairs],
+        hovertemplate="%{y}<br>%{customdata} Element<extra></extra>"))
+    lead, second = count.most_common(2)
+    fig.update_layout(
+        title=(f"{KIND_LABEL[lead[0]]} chiếm {so(100 * lead[1] / total, 1)}% Element; "
+               f"{KIND_LABEL[second[0]].lower()} đứng thứ hai với {so(100 * second[1] / total, 1)}%"),
+        xaxis_title="Triệu Element (sau khử trùng lặp, 5 Range)", height=460, showlegend=False)
+    fig.update_xaxes(range=[0, pairs[-1][1] / 1e6 * 1.35])
+    show(fig, top=40)
+    structure = sum(count[k] for k in ("chapter", "section", "subsection", "subsubsection", "paragraph"))
+    md(f"Tổng {so(total)} Element, khớp số sau khử trùng lặp ở trên. Nút khung mục (chapter tới paragraph) "
+       f"chỉ chiếm {pt(structure, total)}; phần lớn bảng là lá (câu, công thức, hình).")
+else:
+    pending("element_kinds.json")
+```
+
+Số hiệu năng ở trên đo trên MacBook (Apple silicon, 10 nhân CPU, 24 GB RAM) ngày 30/11, commit `2ff0e3d`, chạy song song
+6 tiến trình (`--workers 6`, xem [Xử lý tăng dần và mở rộng](07-tang-dan-mo-rong.md)). Số đo trên Google
+Colab CPU, máy đề quy định cho benchmark, ở mục [Đo trên Google Colab CPU](#do-tren-colab). Lượt chạy đầu của ngày 30/11
+trùng lúc máy bận việc khác, nên ba Range 2508.02872, 2412.08848, 2410.08025 được chạy lại từ đầu
+(`--no-resume`) khi máy rảnh để lấy thời gian; bảng của lượt chạy lại giống hệt từng byte bảng của lượt đầu. Tiến trình chính giữ kết quả của
 mọi Publication để ghi bảng, nên RAM của nó lớn hơn RAM của từng tiến trình con parse Publication.
+RAM và dung lượng ở chương này tính theo hệ nhị phân (1 MiB = 2²⁰ byte), cùng đơn vị với trang
+Hiệu năng của M1.
+
+(do-tren-colab)=
+### Đo trên Google Colab CPU
+
+Range của Minh được chạy lại trên Google Colab CPU ngày 30/11, cùng commit `2ff0e3d`,
+cùng sidecar bibliography và root đã review như lượt chính thức. Colab chỉ có 2 vCPU nên lượt này
+chạy một tiến trình (`--workers 1`); RAM đo bằng `getrusage` của tiến trình chạy parse. Số liệu và log
+nằm ở thư mục `benchmarks-m2/minh/2026-11-30T162255258402Z/` trên dataset nhóm.
+
+```{code-cell} python
+:tags: [remove-input]
+if COLAB and "minh" in RANGES:
+    s, c, mac = COLAB["summary"], COLAB["metrics"], RANGES["minh"]
+    hm = lambda sec: f"{int(sec // 3600)} giờ {so((sec % 3600) / 60, 1)} phút" if sec >= 3600 else f"{so(sec / 60, 1)} phút"
+    rows = [
+        ("Máy", f"{s['testbed']}, {s['machine']['cpus']} vCPU, {so(s['machine']['ram_gib'], 1)} GiB RAM",
+         "MacBook (Apple silicon), 10 nhân CPU, 24 GB RAM"),
+        ("Số tiến trình parse", so(c["workers"]), so(mac["workers"])),
+        ("Thời gian parse cả Range", hm(c["elapsed_seconds"]), hm(mac["elapsed_seconds"])),
+        ("Thời gian trung bình mỗi Publication", f"{so(c['avg_seconds_per_publication'], 2)} giây",
+         f"{so(mac['avg_seconds_per_publication'], 2)} giây"),
+        ("End-to-end (gồm tải dữ liệu, cài đặt)", hm(s["end_to_end_seconds"]), "—"),
+        ("RAM lớn nhất", f"{so(c['peak_rss_mb'])} MiB", f"{so(mac['peak_rss_mb'])} MiB (tiến trình chính)"),
+        ("Dung lượng đầu ra / bảng Parquet", f"{so(c['output_dir_size_mb'])} / {so(c['tables_dir_size_mb'], 1)} MiB",
+         f"{so(mac['output_dir_size_mb'])} / {so(mac['tables_dir_size_mb'], 1)} MiB"),
+        ("Version parse được", so(c["versions_parsed"]), so(mac["versions_parsed"])),
+        ("Element sau khử trùng lặp", so(c["elements_after_dedup"]), so(mac["elements_after_dedup"])),
+        ("BibTeX entry sau khử trùng lặp", so(c["bibtex_entries_after_dedup"]), so(mac["bibtex_entries_after_dedup"])),
+    ]
+    table(pd.DataFrame(rows, columns=["", "Colab CPU", "MacBook"]), "Range của Minh trên Colab CPU và trên MacBook")
+    md(f"Trên Colab, thời gian parse gấp {so(c['elapsed_seconds'] / mac['elapsed_seconds'], 1)} lần MacBook; "
+       "hai lượt khác cả loại máy lẫn số tiến trình (1 so với 6), nên tỉ số này không phải tốc độ của riêng một máy.")
+else:
+    pending("colab/minh.json")
+```
+
+Hai lượt khác nhau đúng một Version: 2409.19550 v1. Source của Version này có hai file
+`Table/Complexity.tex` và `Table/complexity.tex`. Ổ đĩa macOS không phân biệt hoa thường nên một file đè
+file kia, danh sách file không khớp receipt `source.json`, và lượt MacBook ghi Version này là `missing`.
+Trên Colab (Linux, phân biệt hoa thường), notebook khôi phục file còn thiếu từ `raw/` trên dataset nhóm
+và Version parse bình thường. Các số còn lại lệch đúng phần của Version này (+1 Version, +502 Element,
++99 BibTeX entry).
+
+Rà lại cả 5 Range thấy thêm 5 Version cùng nguyên nhân: 2410.09132 v2 (Range của Liệu) và 2409.09586 v1,
+2409.09813 v1, 2409.10672 v1, v2 (Range của Nghiêm). Ngày 4/12, ba Range bị ảnh hưởng được chạy lại trên một ổ
+phân biệt hoa thường, cùng commit `2ff0e3d`, với file còn thiếu khôi phục từ `raw/`. Bảng mới chỉ khác bảng ngày
+30/11 ở 4 Publication chứa 6 Version này: +6 Version, +2.115 Element, +2.313 cạnh `hierarchy`, +314 BibTeX entry;
+không Version nào khác đổi trạng thái và số Version lỗi không đổi. Dataset nhóm (commit `4bb9919`) dùng bảng này.
+Số đếm và số hiệu năng trên trang này vẫn là của lượt 30/11.
 
 ### Độ phủ Version của từng Publication
 
@@ -144,7 +247,7 @@ if RANGES:
         full = sum(r["coverage_by_versions"].get(k, {}).get("full", 0) for r in RANGES.values())
         rows.append({"Số Version": "5 trở lên" if k == "5" else k, "Publication": so(n),
                      "Độ phủ 100%": pt(full, n)})
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Publication có độ phủ 100% theo số Version")
     md("Publication càng nhiều Version thì càng ít đạt độ phủ 100%, vì chỉ cần một Version lỗi là "
        "Publication không còn được tính là đủ.")
 ```
@@ -184,7 +287,7 @@ Trước ADR 0005, `ambiguous_root` là nhóm lớn nhất với 1.963 Version. 
 metadata, rồi theo tên file (`docs/adr/0005-mot-van-ban-chinh-moi-version.md` trong repo code) giải
 được 1.373 Version và còn lại 590 Version trong lượt ngày 24/11. Mỗi lựa chọn theo luật được ghi `root_selected_by_title`
 hoặc `root_selected_by_name` trong log nên kiểm tra lại được. Bảng trên Hugging Face được sinh từ
-commit `f1972ad` của repo code, ngày 27/11.
+commit `2ff0e3d` của repo code, ngày 30/11.
 
 So với lượt ngày 24/11 (commit `c813d20`), lượt này sửa ba nhóm lỗi tìm ra khi chạy lại riêng các
 Version lỗi và đọc traceback:
@@ -200,4 +303,26 @@ Version lỗi và đọc traceback:
   không có thì vẫn là lỗi `missing_content`, để Version thiếu nguyên một mục không bị tính là parse được.
 
 Kết quả: số Version parse được tăng từ 34.933 lên 36.256, số Version lỗi giảm từ 3.354 xuống 2.029.
-Các nhóm còn lại là giới hạn của cách đọc tĩnh, xem [Hạn chế](06-han-che.md).
+
+### Các bản sửa ngày 30/11
+
+Lượt ngày 30/11 (commit `2ff0e3d`) thêm ba bản sửa, tìm ra khi rà bảng `elements` và review lại pipeline:
+
+- **Lệnh định dạng và khối tiêu đề thành Sentence** (#98 của repo code). Bảng của lượt 27/11 có
+  91.467 Sentence chỉ gồm lệnh (`\maketitle`, `\newpage`, `\bibliographystyle{…}`, dấu ngoặc lẻ, chuỗi rỗng)
+  hoặc là khối `\title{…} \author{…}` trước heading đầu tiên. Bước tạo lá nay bỏ các đoạn này và ghi
+  vào `dropped` (lý do `formatting`, `front_matter`), phép kiểm "không mất chữ" tính các đoạn đó. Còn
+  lại 1.274 Sentence như vậy, ví dụ khối `\author{` có dòng trống bên trong bị bộ tách câu cắt giữa chừng,
+  hoặc dấu `\\` lẻ.
+- **Validator loại nhầm cả Version** (#100). `%` trong code (`lstlisting` nằm trong `figure`, `minted` trong
+  `listing`) hoặc môi trường `comment` lồng trong môi trường khác bị coi là comment chưa xóa, làm
+  256 Version bị loại. Nay vùng literal được nhận theo bộ quét của bước gom source, và môi trường
+  `comment` lồng bị bỏ khỏi văn bản (trước đây nếu không có dòng `%` thì chữ trong đó lọt vào `elements`).
+  247 Version được phục hồi.
+- **Gộp nhầm entry BibTeX theo DOI chung** (#101). DOI có thể là của cả tuyển tập, hoặc bị chép nhầm
+  giữa các entry, nên hai bài khác nhau bị gộp và `\cite` của bài này trỏ sang bài kia. Hai entry `.bib`
+  chung DOI/arXiv ID nay chỉ gộp khi tiêu đề tương thích.
+
+Không Version nào parse được ở lượt trước mà lỗi ở lượt này. Số Version parse được tăng lên 36.548,
+số Version lỗi giảm xuống 1.737. Các nhóm còn lại là giới hạn của cách đọc tĩnh, xem
+[Hạn chế](06-han-che.md).

@@ -1,0 +1,391 @@
+{
+  "format": 1,
+  "source": "tables/<member>/<bảng>.parquet",
+  "hf_commit": "2f2ad5e",
+  "arxiv_id": "2508.02872",
+  "max_chars": 90,
+  "tables": {
+    "papers": {
+      "rows_in_range": 5000,
+      "rows_of_publication": 1,
+      "schema": [
+        {
+          "name": "arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "authors",
+          "type": "list<element: string>"
+        },
+        {
+          "name": "submission_date",
+          "type": "string"
+        },
+        {
+          "name": "revised_dates",
+          "type": "list<element: string>"
+        },
+        {
+          "name": "venue",
+          "type": "string"
+        }
+      ],
+      "sample": [
+        {
+          "arxiv_id": "2508.02872",
+          "title": "Highlight & Summarize: RAG without the jailbreaks",
+          "authors": [
+            "Giovanni Cherubin",
+            "Andrew Paverd"
+          ],
+          "submission_date": "2025-08-04T20:01:00Z",
+          "revised_dates": [
+            "2026-02-13T17:48:19Z"
+          ],
+          "venue": null
+        }
+      ]
+    },
+    "references": {
+      "rows_in_range": 94520,
+      "rows_of_publication": 27,
+      "schema": [
+        {
+          "name": "arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "ref_arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "ref_title",
+          "type": "string"
+        },
+        {
+          "name": "ref_authors",
+          "type": "list<element: string>"
+        },
+        {
+          "name": "ref_submission_date",
+          "type": "string"
+        },
+        {
+          "name": "ref_s2_id",
+          "type": "string"
+        }
+      ],
+      "sample": [
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "1606.05250",
+          "ref_title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+          "ref_authors": [
+            "Pranav Rajpurkar",
+            "Jian Zhang",
+            "Konstantin Lopyrev",
+            "Percy Liang"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "05dd7254b632376973f3a1b4d39485da17814df5"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "1611.01436",
+          "ref_title": "Learning Recurrent Span Representations for Extractive Question Answering",
+          "ref_authors": [
+            "Kenton Lee",
+            "Shimi Salant",
+            "T. Kwiatkowski",
+            "Ankur P. Parikh",
+            "…"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "97e6ed1f7e5de0034f71c370c01f59c87aaf9a72"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "2110.03142",
+          "ref_title": "A Comparative Study of Transformer-Based Language Models on Extractive Question Answering",
+          "ref_authors": [
+            "Kate Pearce",
+            "Tiffany Zhan",
+            "Aneesh Komanduri",
+            "J. Zhan"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "e8be95b0e265044c3234b0ffc849a8d807c0a51d"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "2303.08774",
+          "ref_title": "GPT-4 Technical Report",
+          "ref_authors": [
+            "OpenAI",
+            "Josh Achiam",
+            "Steven Adler",
+            "S. Agarwal",
+            "…"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "163b4d6a79a5b19af88b8585456363340d9efd04"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "2305.01937",
+          "ref_title": "Can Large Language Models Be an Alternative to Human Evaluations?",
+          "ref_authors": [
+            "Cheng-Han Chiang",
+            "Hung-yi Lee"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "03055978e278960de9fbb5c648b1779ef9f26cd1"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "ref_arxiv_id": "2306.05685",
+          "ref_title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+          "ref_authors": [
+            "Lian-Min Zheng",
+            "Wei-Lin Chiang",
+            "Ying Sheng",
+            "Si-Yuan Zhuang",
+            "…"
+          ],
+          "ref_submission_date": null,
+          "ref_s2_id": "a0a79dad89857a96f8f71b14238e5237cbfc4787"
+        }
+      ]
+    },
+    "bibtex": {
+      "rows_in_range": 211344,
+      "rows_of_publication": 45,
+      "schema": [
+        {
+          "name": "arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "citation_key",
+          "type": "string"
+        },
+        {
+          "name": "entry_type",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "authors",
+          "type": "list<element: string>"
+        },
+        {
+          "name": "year",
+          "type": "int32"
+        },
+        {
+          "name": "doi",
+          "type": "string"
+        },
+        {
+          "name": "journal",
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ],
+      "sample": [
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "Microsoft2025SafetySystemMessages",
+          "entry_type": "misc",
+          "title": "Safety system messages, 2025",
+          "authors": [
+            "Microsoft."
+          ],
+          "year": 2025,
+          "doi": null,
+          "journal": null,
+          "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/system-message"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "OpenAIModeration",
+          "entry_type": "misc",
+          "title": "Moderation",
+          "authors": [
+            "OpenAI."
+          ],
+          "year": null,
+          "doi": null,
+          "journal": null,
+          "url": "https://platform.openai.com/docs/guides/moderation/overview"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "abdelnabi2025llmail",
+          "entry_type": "article",
+          "title": "LLMail-Inject: A dataset from a realistic adaptive prompt injection challenge",
+          "authors": [
+            "Sahar Abdelnabi, Aideen Fay, Ahmed Salem, Egor Zverev, Kai-Chieh Liao, Chi-Huang Liu, Chun…"
+          ],
+          "year": 2025,
+          "doi": null,
+          "journal": "arXiv preprint arXiv:2506.09956",
+          "url": null
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "achiam2023gpt",
+          "entry_type": "article",
+          "title": "GPT-4 technical report",
+          "authors": [
+            "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Alem…"
+          ],
+          "year": 2023,
+          "doi": null,
+          "journal": "arXiv preprint arXiv:2303.08774",
+          "url": null
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "adlakha2024evaluating",
+          "entry_type": "article",
+          "title": "Evaluating correctness and faithfulness of instruction-following models for question answe…",
+          "authors": [
+            "Vaibhav Adlakha, Parishad BehnamGhader, Xing Han Lu, Nicholas Meade",
+            "Siva Reddy."
+          ],
+          "year": 2024,
+          "doi": null,
+          "journal": "Transactions of the Association for Computational Linguistics",
+          "url": null
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "citation_key": "alon2023detectingjailbreaks",
+          "entry_type": "misc",
+          "title": "Detecting language model attacks with perplexity, 2023",
+          "authors": [
+            "Gabriel Alon",
+            "Michael Kamfonas."
+          ],
+          "year": 2023,
+          "doi": null,
+          "journal": null,
+          "url": "https://arxiv.org/abs/2308.14132"
+        }
+      ]
+    },
+    "hierarchy": {
+      "rows_in_range": 2697235,
+      "rows_of_publication": 340,
+      "schema": [
+        {
+          "name": "arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "int32"
+        },
+        {
+          "name": "element_id",
+          "type": "string"
+        },
+        {
+          "name": "parent_id",
+          "type": "string"
+        }
+      ],
+      "sample": [
+        {
+          "arxiv_id": "2508.02872",
+          "version": 1,
+          "element_id": "2508-02872#sentence-4c15026700574ab0",
+          "parent_id": "2508-02872#section-7509b6c98eb98c6b"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "version": 1,
+          "element_id": "2508-02872#sentence-d8c56ca85f06d7cd",
+          "parent_id": "2508-02872#section-7509b6c98eb98c6b"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "version": 1,
+          "element_id": "2508-02872#sentence-2a1ef0b119bc8b83",
+          "parent_id": "2508-02872#section-7509b6c98eb98c6b"
+        },
+        {
+          "arxiv_id": "2508.02872",
+          "version": 1,
+          "element_id": "2508-02872#section-7509b6c98eb98c6b",
+          "parent_id": "2508-02872#document-bd34e005af0da9ec"
+        }
+      ]
+    },
+    "elements": {
+      "rows_in_range": 1930339,
+      "rows_of_publication": 673,
+      "schema": [
+        {
+          "name": "element_id",
+          "type": "string"
+        },
+        {
+          "name": "arxiv_id",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "content",
+          "type": "string"
+        }
+      ],
+      "sample": [
+        {
+          "element_id": "2508-02872#sentence-4c15026700574ab0",
+          "arxiv_id": "2508.02872",
+          "kind": "sentence",
+          "content": "Retrieval-augmented Generation (RAG) is proving to be a sound and reliable solution for an…"
+        },
+        {
+          "element_id": "2508-02872#sentence-d8c56ca85f06d7cd",
+          "arxiv_id": "2508.02872",
+          "kind": "sentence",
+          "content": "From customer support systems to search engines, RAG combines the ability of LLMs to answe…"
+        },
+        {
+          "element_id": "2508-02872#sentence-2a1ef0b119bc8b83",
+          "arxiv_id": "2508.02872",
+          "kind": "sentence",
+          "content": "The core idea behind RAG is that, when a user asks a question, the system first retrieves…"
+        },
+        {
+          "element_id": "2508-02872#section-7509b6c98eb98c6b",
+          "arxiv_id": "2508.02872",
+          "kind": "section",
+          "content": "Introduction"
+        },
+        {
+          "element_id": "2508-02872#document-bd34e005af0da9ec",
+          "arxiv_id": "2508.02872",
+          "kind": "document",
+          "content": ""
+        }
+      ]
+    }
+  }
+}

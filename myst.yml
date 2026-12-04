@@ -41,8 +41,9 @@ project:
         - file: m2/055-khoi-phuc-bibliography.md
         - file: m2/07-tang-dan-mo-rong.md
         - file: m2/06-han-che.md
-    - title: "Milestone 3: Matching"
+    - title: "Milestone 3: Ghép BibTeX với Reference"
       children:
+        - file: m3/01-gan-nhan.md
         - file: m3/02-dac-trung-mo-hinh-mrr.md
 
 site:

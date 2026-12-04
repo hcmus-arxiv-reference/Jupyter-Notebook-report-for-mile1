@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "source": "tests/fixtures/m2/hard-sentences/cases.json",
+  "code_commit": "ee965d4",
+  "cases": 40,
+  "splitters": {
+    "rule": {
+      "passed": 40,
+      "by_group": {
+        "basic": {
+          "cases": 4,
+          "passed": 4
+        },
+        "decimal": {
+          "cases": 4,
+          "passed": 4
+        },
+        "abbreviation": {
+          "cases": 7,
+          "passed": 7
+        },
+        "reference": {
+          "cases": 5,
+          "passed": 5
+        },
+        "url": {
+          "cases": 5,
+          "passed": 5
+        },
+        "inline": {
+          "cases": 7,
+          "passed": 7
+        },
+        "command": {
+          "cases": 6,
+          "passed": 6
+        },
+        "mixed": {
+          "cases": 2,
+          "passed": 2
+        }
+      }
+    },
+    "naive": {
+      "passed": 22,
+      "by_group": {
+        "basic": {
+          "cases": 4,
+          "passed": 4
+        },
+        "decimal": {
+          "cases": 4,
+          "passed": 4
+        },
+        "abbreviation": {
+          "cases": 7,
+          "passed": 1
+        },
+        "reference": {
+          "cases": 5,
+          "passed": 0
+        },
+        "url": {
+          "cases": 5,
+          "passed": 5
+        },
+        "inline": {
+          "cases": 7,
+          "passed": 5
+        },
+        "command": {
+          "cases": 6,
+          "passed": 3
+        },
+        "mixed": {
+          "cases": 2,
+          "passed": 0
+        }
+      }
+    }
+  }
+}

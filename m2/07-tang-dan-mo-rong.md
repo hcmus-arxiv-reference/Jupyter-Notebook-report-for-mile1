@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.7")  # Hình/Bảng 2.7.n
 PERF = load("performance.json")
 ```
 
@@ -85,14 +86,14 @@ nên bảng xuất ra giống hệt bản tuần tự.
 if PERF:
     seq = PERF["sequential"]
     rows = [{"Cách chạy": "Tuần tự (1 tiến trình)", "Thời gian (phút)": so(seq["seconds"] / 60, 1),
-             "Tăng tốc": "1,0×", "RAM tiến trình chính (MB)": so(seq["peak_rss_mb"]),
-             "RAM tiến trình con lớn nhất (MB)": "–", "Bảng giống bản tuần tự": "–"}]
+             "Tăng tốc": "1,0×", "RAM tiến trình chính (MiB)": so(seq["peak_rss_mb"]),
+             "RAM tiến trình con lớn nhất (MiB)": "–", "Bảng giống bản tuần tự": "–"}]
     for run in PERF["parallel"]:
         rows.append({"Cách chạy": f"{run['workers']} tiến trình",
                      "Thời gian (phút)": so(run["seconds"] / 60, 1),
                      "Tăng tốc": f"{so(seq['seconds'] / run['seconds'], 1)}×",
-                     "RAM tiến trình chính (MB)": so(run["peak_rss_mb"]),
-                     "RAM tiến trình con lớn nhất (MB)": so(run["peak_rss_children_mb"]),
+                     "RAM tiến trình chính (MiB)": so(run["peak_rss_mb"]),
+                     "RAM tiến trình con lớn nhất (MiB)": so(run["peak_rss_children_mb"]),
                      "Bảng giống bản tuần tự": "có" if run["identical"] else "không"})
     import plotly.graph_objects as go
     runs = sorted([(1, PERF["sequential"]["seconds"])] + [(r["workers"], r["seconds"]) for r in PERF["parallel"]])

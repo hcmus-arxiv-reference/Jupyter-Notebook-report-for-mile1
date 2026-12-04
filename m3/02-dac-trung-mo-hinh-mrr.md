@@ -47,7 +47,7 @@ Trong Naive Bayes, Jaccard được mã hóa bằng phần nguyên của 5 × Ja
 
 Tách theo Publication. Trong train, ghép từng entry với từng Reference của cùng bài. Cặp trùng đích là mẫu dương. Nhãn auto rỗng nhưng chắc chắn tạo mẫu âm, nhãn auto chưa chắc và entry ngoài phiếu tay được bỏ qua. Naive Bayes cộng log tỉ số xác suất của từng mức đặc trưng giữa hai lớp, với làm trơn cộng một. Sắp điểm giảm dần, nếu hòa thì sắp theo mã Reference, lấy tối đa 5 ứng viên.
 
-Trên cùng valid, bốn biến thể Naive Bayes (baseline, strict-id, thêm char 3-gram tiêu đề, thêm họ tác giả) và Logistic Regression trên bộ đặc trưng cuối đều đạt MRR@5 1,0000, kể cả riêng nhóm nhãn tay. Chọn Naive Bayes strict-id theo thứ tự ưu tiên khi hòa. Regex có tiền tố hạn chế nhận nhầm chuỗi số trong DOI hoặc số trang. Sau khi chốt cấu hình mới chấm test một lần. Lượt chính thức sử dụng bốn tín hiệu trên. Phần đặc trưng ngữ cảnh từ hierarchy được theo dõi riêng tại [issue #69](https://github.com/hcmus-arxiv-reference/arxiv-reference-matching/issues/69).
+Trên cùng valid, bốn biến thể Naive Bayes (baseline, strict-id, thêm char 3-gram tiêu đề, thêm họ tác giả) và Logistic Regression trên bộ đặc trưng cuối đều đạt MRR@5 1,0000, kể cả riêng nhóm nhãn tay. Chọn Naive Bayes strict-id theo thứ tự ưu tiên khi hòa. Regex có tiền tố hạn chế nhận nhầm chuỗi số trong DOI hoặc số trang. Sau khi chốt cấu hình mới chấm test một lần. Lượt chính thức sử dụng bốn tín hiệu trên. Đặc trưng ngữ cảnh lấy từ bảng `hierarchy` không được làm trong đồ án; [issue #69](https://github.com/hcmus-arxiv-reference/arxiv-reference-matching/issues/69) đã đóng và ghi thành hạn chế.
 
 ## MRR@5 chính thức
 
@@ -68,11 +68,16 @@ Trên test, 83 nhãn tay rỗng đóng góp 0 vào chỉ số phụ. 140 entry a
 
 ## Tái lập
 
-Từ gốc repo ở commit `61367e9`, dùng tài khoản có quyền đọc dataset private và cấu hình HF của nhóm. Hai lệnh dưới chạy cấu hình đã chọn vào hai thư mục đầu ra mới.
+Từ gốc repo code ở commit `143b330` (`main`), lệnh dưới tải dataset public của nhóm (không cần token HF) tại đúng
+revision đã nộp, huấn luyện Naive Bayes strict-id và chấm cả tập test:
 
 ```bash
-python -m scripts.m3_rank --hf --revision e4f0cdc06673067e911b09f17b5f6923caa7deb6 --auto-file m3-group-20261127-150330.csv --model naive-bayes --variant strict-id --out data/m3-valid
-python -m scripts.m3_rank --hf --revision e4f0cdc06673067e911b09f17b5f6923caa7deb6 --auto-file m3-group-20261127-150330.csv --model naive-bayes --variant strict-id --final --out data/m3-final
+python -m scripts.m3_rank --public --revision 4bb9919eb5babacfde6d51b9d482cb03e527505b --final --out data/m3-public-final
 ```
 
-Kết quả gồm `metrics.json` và 5 file `tables/<member>/predictions.parquet`, tổng 123.660 dòng. Mỗi dòng ghi khóa entry, partition, ground truth và tối đa năm ứng viên. [Kết quả và so sánh trên PR #89](https://github.com/hcmus-arxiv-reference/arxiv-reference-matching/pull/89) · [Commit HF chứa predictions](https://huggingface.co/datasets/hcmus-arxiv-reference/arXiv-reference-matching/commit/9b75167af7faafa1069be672e57c1f0e5d48d34e).
+Revision này chứa cả 6 bảng và thư mục `labels/` (nhãn tay, file nhãn tự động `m3-group-20261201-213113.csv`,
+`splits.csv`). Kết quả gồm `metrics.json` và 5 file `tables/<member>/predictions.parquet`, tổng 123.812 dòng. Mỗi dòng
+ghi khóa entry, partition, ground truth và tối đa năm ứng viên. Lượt chạy lại ngày 4/12 cho đúng các số MRR@5 ở trên và
+predictions giống từng dòng bảng `predictions` của dataset.
+[Dataset public](https://huggingface.co/datasets/hcmus-arxiv-reference/arxiv_reference_matching_dataset/tree/4bb9919eb5babacfde6d51b9d482cb03e527505b) ·
+predictions gốc ở dataset private, commit `2f2ad5e` (nhãn ở commit `13a0a27`).

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.3")  # Hình/Bảng 2.3.n
 import plotly.express as px
 ```
 
@@ -43,7 +44,37 @@ và mọi lá chỉ ngược về được dòng gốc.
 - **Không mất chữ:** nối `raw` của các lá trong một Block (bỏ khoảng trắng) phải cho lại đúng
   Block đó.
 - **Golden:** `hard-sentences`, `lists-figures-math`.
-- **Ranh giới câu trên 30 bài gán nhãn tay:** mục tiêu ≥ 95%.
+- **Ranh giới câu trên bài thật:** kế hoạch ban đầu đặt mục tiêu ≥ 95% trên 30 bài gán nhãn tay.
+  Bộ nhãn này chưa được làm nên **chưa có số đo**; xem cuối mục Kết quả.
+
+### Bộ tách câu so với cách tách ngây thơ
+
+Để thấy mỗi luật bảo vệ cứu được những ca nào, cùng bộ 40 câu khó được chấm với một cách tách
+ngây thơ: cắt sau mọi dấu `.`, `!`, `?` có khoảng trắng phía sau. Một ca chỉ đạt khi danh sách câu
+khớp từng ký tự với kết quả mong đợi.
+
+```{code-cell} python
+:tags: [remove-input]
+if SENTENCE_CASES:
+    GROUP = {"basic": "Câu thường (., ?, !, không có dấu kết)", "decimal": "Số thập phân",
+             "abbreviation": "Chữ viết tắt (i.e., e.g., et al., …)", "reference": "Fig. / Eq. / Sec. / Tab.",
+             "url": "URL", "inline": "Toán inline", "command": "Đối số của lệnh (\\cite, \\href, …)",
+             "mixed": "Kết hợp toán và tham chiếu"}
+    rule, naive = (SENTENCE_CASES["splitters"][k]["by_group"] for k in ("rule", "naive"))
+    rows = [{"Nhóm ca": GROUP.get(g, g), "Số ca": so(v["cases"]),
+             "Bộ tách của Parser": so(v["passed"]), "Tách ngây thơ": so(naive[g]["passed"])}
+            for g, v in rule.items()]
+    n = SENTENCE_CASES["cases"]
+    rows.append({"Nhóm ca": "Tổng", "Số ca": so(n),
+                 "Bộ tách của Parser": pt(SENTENCE_CASES["splitters"]["rule"]["passed"], n, 0),
+                 "Tách ngây thơ": pt(SENTENCE_CASES["splitters"]["naive"]["passed"], n, 0)})
+    table(pd.DataFrame(rows), "Bộ tách câu so với cách tách ngây thơ trên 40 câu khó")
+    md(f"Chấm bằng `scripts/sentence_cases.py` trên `src/parse/sentences.py` ở commit "
+       f"`{SENTENCE_CASES['code_commit']}` của repo code. Bộ 40 ca được viết trước khi code và là test "
+       "của bộ tách, nên 40/40 chỉ cho biết bộ tách giữ đúng hợp đồng đã đặt ra, không phải độ đúng "
+       "trên văn bản thật. Cột tách ngây thơ cho thấy các ca này không dễ: cách tách đó sai ở hầu hết "
+       "ca chữ viết tắt, tham chiếu `Fig.`/`Eq.` và lệnh có dấu chấm trong đối số.")
+```
 
 ## Kết quả
 
@@ -63,7 +94,7 @@ if LEAVES:
             continue
         rows.append({"Range": MEMBER_NAME[m], **{k: so(r["by_kind"].get(k, 0)) for k in order[:4]},
                      "Câu: TB / trung vị / p95 (từ)": f"{so(r['sentence_words_mean'], 1)} / {so(r['sentence_words_median'])} / {so(r['sentence_words_p95'])}"})
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Lá theo loại và độ dài câu, theo Range")
     tot = {k: sum(r["by_kind"].get(k, 0) for r in LEAVES["ranges"].values()) for k in order}
     md("Tổng 5 Range: " + ", ".join(f"`{k}` {so(v)}" for k, v in tot.items() if v) + ".")
 ```

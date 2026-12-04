@@ -1,68 +1,68 @@
 {
  "allow_fallback": false,
- "avg_seconds_per_publication": 0.2241,
+ "avg_seconds_per_publication": 0.189,
  "bibliography_supplement": true,
- "bibtex_dedup_rate": 0.954594,
- "bibtex_dedup_saved": 4658895,
- "bibtex_entries_after_dedup": 221606,
- "bibtex_entries_before_dedup": 4880501,
- "bibtex_unresolved_keys": 4109,
- "duplicate_sibling_edges": 15520,
- "elapsed_seconds": 1120.3783,
- "elements_after_dedup": 1971192,
- "elements_before_dedup": 2858738,
- "elements_dedup_rate": 0.310468,
- "elements_dedup_saved": 887546,
+ "bibtex_dedup_rate": 0.955287,
+ "bibtex_dedup_saved": 4758306,
+ "bibtex_entries_after_dedup": 222718,
+ "bibtex_entries_before_dedup": 4981024,
+ "bibtex_unresolved_keys": 4116,
+ "duplicate_sibling_edges": 14172,
+ "elapsed_seconds": 944.8648,
+ "elements_after_dedup": 1968200,
+ "elements_before_dedup": 2853870,
+ "elements_dedup_rate": 0.31034,
+ "elements_dedup_saved": 885670,
  "fallback_modules": [],
- "git_commit": "f1972ad",
- "hierarchy_edges": 2834402,
+ "git_commit": "2ff0e3d",
+ "hierarchy_edges": 2830827,
  "module": "export",
  "module_versions": {
   "assembler": "11",
-  "bibtex": "7",
+  "bibtex": "9",
   "export": "4",
-  "leaves": "1",
+  "leaves": "2",
   "normalize": "2",
   "pipeline": "8",
-  "structure": "4",
-  "types": "1"
+  "structure": "5",
+  "types": "2"
  },
- "output_dir_size_mb": 1540.4566,
- "peak_rss_children_mb": 1667.23,
- "peak_rss_mb": 5012.86,
- "publication_parse_rate": 0.9488,
+ "output_dir_size_mb": 1540.7135,
+ "peak_rss_children_mb": 1680.34,
+ "peak_rss_mb": 5073.73,
+ "publication_parse_rate": 0.9556,
  "publications_empty_only": 368,
- "publications_failed": 256,
+ "publications_failed": 222,
  "publications_resumed": 0,
- "publications_succeeded": 4744,
+ "publications_succeeded": 4778,
  "publications_total": 5000,
  "root_reviews": 3,
  "seed": null,
- "tables_dir_size_mb": 164.5521,
- "version_coverage_rate": 0.952381,
- "version_tex_parse_rate": 0.948972,
- "versions_bibliography_recovered": 1222,
+ "tables_dir_size_mb": 164.7839,
+ "version_coverage_rate": 0.959395,
+ "version_tex_parse_rate": 0.956487,
+ "versions_bibliography_recovered": 1231,
  "versions_empty_non_tex": 514,
  "versions_empty_unavailable": 29,
- "versions_failed": 383,
+ "versions_failed": 326,
  "versions_missing": 4,
- "versions_parsed": 7197,
+ "versions_parsed": 7254,
  "versions_total_metadata": 8127,
  "workers": 6,
  "member": "hai",
- "machine": "MacBook (Apple silicon, 24 GB RAM), chạy cục bộ 27/11/2026, 6 tiến trình",
+ "machine": "MacBook (Apple silicon, 24 GB RAM), chạy cục bộ 30/11/2026, 6 tiến trình",
  "version_status": {
-  "parsed": 7197,
+  "parsed": 7254,
   "empty_non_tex": 514,
-  "failed": 383,
+  "failed": 326,
   "empty_unavailable": 29,
   "missing": 4
  },
  "failed_version_issues": {
-  "parse_error": 127,
   "ambiguous_root": 94,
   "unsupported_conditional": 79,
   "unclosed_conditional": 74,
+  "parse_error": 70,
   "invalid_syntax": 53,
   "missing_root": 21,
   "root_selected_by_title": 9,
@@ -77,31 +77,31 @@
   "nested_documentclass": 1
  },
  "publication_coverage": {
-  "100%": 4744,
-  "50–99%": 63,
-  "1–49%": 13,
-  "0%": 180
+  "100%": 4778,
+  "50–99%": 56,
+  "1–49%": 10,
+  "0%": 156
  },
  "coverage_by_versions": {
   "1": {
    "publications": 2884,
-   "full": 2774
+   "full": 2788
   },
   "2": {
    "publications": 1431,
-   "full": 1347
+   "full": 1355
   },
   "3": {
    "publications": 465,
-   "full": 427
+   "full": 434
   },
   "4": {
    "publications": 157,
-   "full": 145
+   "full": 148
   },
   "5": {
    "publications": 63,
-   "full": 51
+   "full": 53
   }
  }
 }

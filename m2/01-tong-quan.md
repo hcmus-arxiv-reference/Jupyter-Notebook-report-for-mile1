@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.1")  # Hình/Bảng 2.1.n
 import plotly.express as px
 ```
 
@@ -27,6 +28,28 @@ Milestone 2 nhận `.tex/.bib` của mọi Version đã thu thập ở Milestone
 
 Parser không dùng LLM hay mô hình pretrained. Mọi bước là code tất định: cùng input cho cùng
 output từng byte.
+
+### Dòng mẫu
+
+Các dòng dưới cùng thuộc một Publication, nên nối được với nhau: mỗi `element_id` và `parent_id` ở
+bảng `hierarchy` có một dòng ở bảng `elements`. Mẫu `hierarchy` lấy ba câu đầu tiên của Version 1
+rồi đi ngược lên mục `Introduction` và nút gốc của Version.
+
+```{code-cell} python
+:tags: [remove-input]
+sample_table("elements", {
+    "element_id": "<publication key>#<kind>-<16 hex đầu sha256 của cây con>",
+    "arxiv_id": "Publication chứa Element", "kind": "loại nút: sentence, formula, figure, section, …",
+    "content": "nội dung đã chuẩn hóa; nút gốc (document) để rỗng"})
+sample_table("hierarchy", {"arxiv_id": "Publication", "version": "số Version",
+                           "element_id": "nút con", "parent_id": "nút cha trong cùng Version"})
+sample_table("bibtex", {
+    "arxiv_id": "Publication", "citation_key": "key dùng trong \\cite sau khi gộp giữa các Version",
+    "entry_type": "loại entry (article, misc, …)", "title": "tiêu đề", "authors": "danh sách tác giả",
+    "year": "năm", "doi": "DOI nếu có", "journal": "tạp chí hoặc nơi đăng", "url": "URL nếu có"})
+md("Cột `authors` của `bibtex` giữ cách tách tác giả theo từ khóa `and` của BibTeX. Một số file `.bib` "
+   "liệt kê tác giả bằng dấu phẩy, nên cả danh sách thành một phần tử, như hai dòng `article` ở trên.")
+```
 
 ## Pipeline
 

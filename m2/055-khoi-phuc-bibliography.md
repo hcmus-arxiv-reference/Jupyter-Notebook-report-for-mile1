@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.6")  # Hình/Bảng 2.6.n
 ```
 
 Đây là phần xử lý dữ liệu mà nhóm tự phát hiện và xử lý: không có trong đề, nhưng nếu bỏ qua thì bảng
@@ -69,7 +70,7 @@ if rows:
         rows.append({"Range": "**Tổng**", "Version TeX": so(tot["tex"]),
                      "Khai báo nhưng thiếu": pt(tot["missing"], tot["tex"]),
                      "Đã khôi phục": f"{so(tot['recovered'])} ({pt(tot['recovered'], tot['missing'])})"})
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "Version khai báo bibliography nhưng thiếu file, và số đã khôi phục")
 else:
     md("*Chưa có `data/m2/bib_coverage/<member>.json`.*")
 ```
@@ -87,7 +88,7 @@ if before is not None and after is not None and after.get("bibliography_suppleme
         row("Entry trong bảng `bibtex`", "bibtex_entries_after_dedup"),
         row("Publication parse đủ mọi Version", "publications_succeeded"),
         row("Version lỗi", "versions_failed"),
-    ]))
+    ]), "Bộ mẫu 100 Publication không có và có sidecar")
     md(f"Có {so(after['versions_bibliography_recovered'])} Version của bộ mẫu được bổ sung từ sidecar.")
 else:
     md("*Chưa có số đo bộ mẫu có sidecar.*")

@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "myst.yml").exists()) / "m2"))
 from m2data import *
+numbering("2.4")  # Hình/Bảng 2.4.n
 import plotly.express as px
 ```
 
@@ -60,7 +61,7 @@ table(pd.DataFrame([
     {"Chỉ số": "Publication chưa qua validate_D", "Giá trị": pt(b["validate_D_failed_publications"], b["publications_processed"])},
     {"Chỉ số": "Key được trích dẫn chưa phân giải", "Giá trị": so(b["unresolved_keys"])},
     {"Chỉ số": "Version lỗi gom source", "Giá trị": pt(b["versions_source_error"], b["versions"])},
-]))
+]), "BibTeX trên bộ mẫu 100 Publication, đo ngày 12/11")
 big = sum(p["entries_before"] for p in b["largest_publications"])
 names = " và ".join(f"`{p['arxiv_id']}`" for p in b["largest_publications"])
 md(f"**Số trước khử trùng lặp bị chi phối bởi hai Publication:** {names} chiếm "
@@ -94,7 +95,7 @@ if RANGES:
         rows.append({"Range": "Tổng", "Entry trước khử trùng lặp": so(before),
                      "Entry sau khử trùng lặp": so(after), "Tỉ lệ giảm": pt(before - after, before),
                      "Key cite chưa phân giải": so(sum(r["bibtex_unresolved_keys"] for r in RANGES.values()))})
-    table(pd.DataFrame(rows))
+    table(pd.DataFrame(rows), "BibTeX entry trước và sau khử trùng lặp theo Range")
     md("Số trước khử trùng lặp đếm mọi entry đọc được từ mọi Version; số sau là entry được cite và "
        "đã gộp giữa các Version (quyết định C12). Chạy có sidecar bibliography và root đã review.")
 ```
