@@ -42,17 +42,35 @@ status = pd.DataFrame([{"Range": name(m), "Trạng thái": k, "Số Version": s[
                        for k in ("success", "non_tex", "unavailable", "download_error", "not_attempted")])
 status["Trạng thái"] = status["Trạng thái"].map({"success": "TeX", "non_tex": "non_tex",
     "unavailable": "không tải được (404/410)", "download_error": "lỗi tải", "not_attempted": "chưa thử"})
-show(px.bar(status, x="Range", y="Số Version", color="Trạng thái",
-            title="Trạng thái source theo Version"))
+status["Tổng"] = status.groupby("Range")["Số Version"].transform("sum")
+status["Tỉ lệ"] = 100 * status["Số Version"] / status["Tổng"]
+fig = px.bar(status, x="Range", y="Số Version", color="Trạng thái", custom_data=["Tổng", "Tỉ lệ"],
+             title="Trạng thái source theo Version")
+fig.update_traces(hovertemplate="%{x} · %{fullData.name}<br>%{y:,} / %{customdata[0]:,} Version "
+                                "(%{customdata[1]:.1f}%)<extra></extra>")
+fig.update_layout(separators=",.")
+# Chọn một Range: mỗi trace (trạng thái) chỉ giữ cột của Range đó.
+views = [(ALL_RANGES, [dict(x=t.x, y=t.y, customdata=t.customdata) for t in fig.data])]
+for r in status["Range"].unique():
+    views.append((r, [dict(x=[x for x in t.x if x == r], y=[y for x, y in zip(t.x, t.y) if x == r],
+                           customdata=[c for x, c in zip(t.x, t.customdata) if x == r]) for t in fig.data]))
+show(range_menu_views(fig, views), top=90)
 ```
 
 ```{code-cell} python
 :tags: [remove-input]
 versions = pd.DataFrame([{"Range": name(m), **row} for m, s in SNAPSHOTS.items()
                          for row in s["versions_distribution"]])
-show(px.bar(versions, x="versions", y="publications", color="Range", barmode="group",
-            labels={"versions": "Số Version của Publication", "publications": "Số Publication"},
-            title="Phân bố số Version mỗi Publication"))
+versions["Tổng"] = versions.groupby("Range")["publications"].transform("sum")
+versions["Tỉ lệ"] = 100 * versions["publications"] / versions["Tổng"]
+fig = px.bar(versions, x="versions", y="publications", color="Range", barmode="group",
+             custom_data=["Tổng", "Tỉ lệ"],
+             labels={"versions": "Số Version của Publication", "publications": "Số Publication"},
+             title="Phân bố số Version mỗi Publication")
+fig.update_traces(hovertemplate="%{fullData.name} · %{x} Version<br>%{y:,} / %{customdata[0]:,} Publication "
+                                "(%{customdata[1]:.1f}%)<extra></extra>")
+fig.update_layout(separators=",.")
+show(range_menu_traces(fig), top=90)
 mean_versions = total("expected_versions") / total("discovered")
 md(f"Trung bình mỗi Publication có **{so(mean_versions, 2)} Version** "
    f"({so(total('expected_versions'))} Version / {so(total('discovered'))} Publication).")
@@ -172,9 +190,15 @@ def khoang(h):
     return f"≥ {lo}" if hi is None else (str(lo) if hi - lo == 1 else f"{lo}–{hi - 1}")
 hist = pd.DataFrame([{"Range": name(m), "Khoảng": khoang(h),
                       "Số Publication": h["count"]} for m, r in refs.items() for h in r["histogram"]])
-show(px.bar(hist, x="Khoảng", y="Số Publication", color="Range", barmode="group",
-            labels={"Khoảng": "Số dòng trích dẫn S2 của Publication"},
-            title="Phân bố độ dài danh sách trích dẫn S2 mỗi Publication"))
+hist["Tổng"] = hist.groupby("Range")["Số Publication"].transform("sum")
+hist["Tỉ lệ"] = 100 * hist["Số Publication"] / hist["Tổng"]
+fig = px.bar(hist, x="Khoảng", y="Số Publication", color="Range", barmode="group",
+             custom_data=["Tổng", "Tỉ lệ"], labels={"Khoảng": "Số dòng trích dẫn S2 của Publication"},
+             title="Phân bố độ dài danh sách trích dẫn S2 mỗi Publication")
+fig.update_traces(hovertemplate="%{fullData.name} · %{x} dòng<br>%{y:,} / %{customdata[0]:,} Publication "
+                                "(%{customdata[1]:.1f}%)<extra></extra>")
+fig.update_layout(separators=",.")
+show(range_menu_traces(fig), top=90)
 ```
 
 ## Kiểm tra bảng xuất ra

@@ -28,6 +28,10 @@ trong `data/`. Báo cáo không chứa thông tin đăng nhập, và quá trình
 bài báo chỉ xuất hiện ở vài dòng mẫu của các bảng dữ liệu, mỗi chuỗi cắt còn tối đa 90 ký tự, để
 minh họa định dạng.
 
+Biểu đồ là hình Plotly tương tác: rê chuột để xem số chi tiết (kèm tử số và mẫu số ở các biểu đồ tỉ lệ),
+và các biểu đồ theo Range có menu **chọn Range** ở góc trên bên trái để xem riêng từng Range. Menu chạy
+ngay trong trình duyệt, không cần kernel.
+
 Phần **Milestone 2** trình bày Parser: cấu trúc chương trình, phương pháp của từng bước, số liệu
 trên cả 5 Range và hiệu năng, theo các yêu cầu trong
 [đề Parsing](https://hcmus-cs-ta.github.io/lab-book/intro-ds/statement/parsing/).

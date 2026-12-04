@@ -171,7 +171,14 @@ def show(fig, top=50):
       L.font = Object.assign({{}}, L.font, {{size: 10}});
       L.margin = Object.assign({{}}, L.margin, {{r: 45}});
       // Chú giải dọc bên phải chiếm gần nửa bề rộng: chuyển thành hàng ngang phía trên hình.
-      if (!L.legend || L.legend.orientation !== "h") {{
+      if (L.updatemenus && L.updatemenus.length) {{
+        // Có menu chọn Range ở góc trên: chú giải xuống dưới hình để không đè lên menu.
+        L.legend = Object.assign({{}}, L.legend, {{orientation: "h", x: 0, xanchor: "left", y: -0.3, yanchor: "top"}});
+        L.margin = Object.assign({{}}, L.margin, {{b: 140}});
+        var h0 = (L.height || box.clientHeight) + 120;
+        box.style.height = h0 + "px";
+        if (L.height) L.height = h0;
+      }} else if (!L.legend || L.legend.orientation !== "h") {{
         L.legend = Object.assign({{}}, L.legend, {{orientation: "h", x: 0, xanchor: "left", y: 1.02, yanchor: "bottom"}});
         var h = (L.height || box.clientHeight) + 120;
         box.style.height = h + "px";
@@ -197,6 +204,47 @@ def show(fig, top=50):
   }}
   tag.addEventListener("load", draw);
 }})();</script>"""))
+
+
+# ---- Bộ lọc Range trên biểu đồ ----
+# Menu thả xuống của Plotly (``updatemenus``) chạy hoàn toàn trong trình duyệt, không cần kernel,
+# nên vẫn dùng được trên bản deploy tĩnh. Hai cách dùng:
+# - ``range_menu_traces``: mỗi trace là một Range (``color="Range"``); chọn một Range thì chỉ hiện trace đó.
+# - ``range_menu_views``: dữ liệu khác nhau theo Range (cộng 5 Range, hoặc từng Range); chọn một Range thì
+#   thay ``x``/``y``/``text``/``customdata`` của từng trace bằng số của Range đó.
+ALL_RANGES = "Cả 5 Range"
+
+
+def _menu(fig, buttons):
+    fig.update_layout(updatemenus=[dict(
+        type="dropdown", buttons=buttons, active=0, showactive=True, direction="down",
+        x=0, xanchor="left", y=1.0, yanchor="bottom", pad=dict(b=8),
+        bgcolor="white", bordercolor="#bbb", font=dict(size=12))])
+    return fig
+
+
+def range_menu_traces(fig, all_label=ALL_RANGES):
+    """Menu chọn Range cho hình có mỗi trace là một Range (tên trace là nhãn Range)."""
+    names = [t.name for t in fig.data]
+    buttons = [dict(label=all_label, method="restyle", args=[{"visible": [True] * len(names)}])]
+    buttons += [dict(label=n, method="restyle", args=[{"visible": [m == n for m in names]}])
+                for n in dict.fromkeys(names)]
+    return _menu(fig, buttons)
+
+
+def range_menu_views(fig, views):
+    """Menu chọn Range khi số liệu đổi theo Range.
+
+    ``views``: danh sách ``(nhãn, [dict thuộc tính cho trace 0, trace 1, …])``; mục đầu là số đang vẽ
+    (thường là cả 5 Range). Mỗi dict có các khóa như ``x``, ``y``, ``text``, ``customdata``; mọi mục phải
+    dùng cùng tập khóa.
+    """
+    buttons = []
+    for label, traces in views:
+        keys = sorted({k for t in traces for k in t})
+        args = {k: [list(t.get(k, [])) for t in traces] for k in keys}
+        buttons.append(dict(label=label, method="restyle", args=[args]))
+    return _menu(fig, buttons)
 
 
 def table(df, caption=None, **formats):
