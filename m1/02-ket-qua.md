@@ -223,6 +223,21 @@ md("Số dòng ở bảng này đếm trên các bảng `papers`/`references` đ
       "hợp lệ nhưng chưa hoàn chỉnh theo snapshot (ví dụ một Version tải lỗi, hoặc snapshot tạo trước "
       "quy tắc S2 không có bài). Các Publication này giữ dòng `papers`/`references` để M2 vẫn parse "
       "các Version đã có, nhưng không có file thô chưa xác minh trên Hugging Face." if extra > 0 else ".") )
+# Range chỉ export Publication hoàn chỉnh: Publication chưa hoàn chỉnh không có dòng `papers`.
+absent = {m: SNAPSHOTS[m]["counts"]["assigned"] - HF_TABLES["ranges"][m]["papers"]["rows"]
+          for m in HF_TABLES["ranges"] if m in SNAPSHOTS}
+absent = {m: n for m, n in absent.items() if n > 0}
+if absent:
+    n_absent = sum(absent.values())
+    md(f"Ngược lại, {', '.join(f'Range {name(m)}' for m in absent)} chỉ export Publication hoàn chỉnh, nên "
+       f"**{so(n_absent)} Publication** chưa hoàn chỉnh của các Range này "
+       f"({', '.join(f'{name(m)} {so(n)}' for m, n in absent.items())}) không có dòng `papers`/`references` "
+       "và không có metadata trong corpus trên Hugging Face, dù vẫn có trên arXiv (đã tra lại qua arXiv API). "
+       f"Đây là chênh lệch giữa {so(total('discovered'))} Publication tìm thấy và {so(n_papers)} dòng `papers`. "
+       "Bổ sung các dòng này cần metadata trên máy của từng thành viên, rồi dựng lại dataset và chạy lại M3, nên "
+       "nhóm ghi nhận là hạn chế. Ở M3, tỉ lệ bài gán tự động được tính trên các Publication có trong bảng "
+       f"`papers`: 2.496 / {so(n_papers - 25)} (10,0%) Publication ngoài pool gán tay; nếu tính trên "
+       f"{so(total('assigned'))} ID được giao thì là 2.496 / {so(total('assigned') - 25)} (9,99%).")
 md(f"Snapshot được sinh sau khi kiểm tra lại checksum của "
    f"{so(sum(s['provenance']['verified_input_files'] for s in SNAPSHOTS.values()))} file đầu vào.")
 ```

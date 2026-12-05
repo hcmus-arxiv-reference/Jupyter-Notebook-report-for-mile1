@@ -55,6 +55,13 @@ kèm kết quả cộng trên 5 Range và trang trình bày chi tiết.
 requirements()
 ```
 
+Các số M2 trong bảng trên và trong chương M2 là của lượt chạy ngày 30/11 (commit Parser `2ff0e3d`). Ngày 4/12
+nhóm chạy lại ba Range (Minh, Liệu, Nghiêm) trên ổ phân biệt hoa thường, cùng commit, để lấy lại 6 Version mà ổ
+macOS làm thiếu file. Bảng nộp trên Hugging Face (dataset public commit `4bb9919`) vì vậy có 36.554 / 38.291
+Version TeX parse được (95,5%), 9.861.013 Element, 14.294.407 cạnh `hierarchy` và 1.086.705 BibTeX entry; xem
+[Tích hợp và số liệu](m2/05-tich-hop.md) và [Hạn chế](m2/06-han-che.md). Ở M1, bảng `papers` có 24.977 dòng
+trên 25.000 ID được giao; lý do ở [Kết quả thu thập](m1/02-ket-qua.md).
+
 ## Luồng dữ liệu
 
 ```{code-cell} python
